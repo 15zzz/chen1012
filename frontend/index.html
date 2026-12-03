@@ -33,10 +33,16 @@
       <div class="chen_sxs_login_panel" id="chen_sxs_login_card">
         <div class="chen_sxs_login_head">学生登录</div>
         <div class="chen_sxs_login_avatar">实</div>
-        <div class="chen_sxs_login_rows">
-          <a href="login.html">验证码登录</a>
-          <a href="login.html">微信登录</a>
-          <a href="login.html">QQ 登录</a>
+        <div class="chen_sxs_login_body">
+          <div class="chen_sxs_login_rows">
+            <a href="login.html">验证码登录</a>
+            <a href="login.html">微信登录</a>
+            <a href="login.html">QQ 登录</a>
+          </div>
+          <div class="chen_sxs_login_qr">
+            <span class="chen_sxs_qr_img"></span>
+            <em>微信扫码</em>
+          </div>
         </div>
         <a class="chen_sxs_login_btn" href="login.html">立即登录</a>
         <div class="chen_sxs_login_alt">
@@ -219,16 +225,33 @@
       }
 
       // 分类侧栏
+      // 分类侧栏（名称 + 方向说明）
+      const cateSub = {
+        "前端开发": "互联网IT 技术",
+        "后端开发": "互联网IT 技术",
+        "算法工程师": "互联网IT 算法",
+        "测试工程师": "互联网IT 质量",
+        "运维开发": "互联网IT 运维",
+        "产品经理": "产品 运营",
+        "UI设计": "设计 传媒",
+        "交互设计": "设计 传媒",
+        "新媒体运营": "运营 市场",
+        "内容运营": "运营 内容",
+        "市场营销": "市场 营销",
+        "人力资源": "人事 行政"
+      };
       document.getElementById("chen_cate_grid").innerHTML =
-        '<li><a class="chen_sxs_cate_item" href="jobs.html"><span>全部类型</span><em>›</em></a></li>' +
-        d.categories.slice(0, 12)
+        '<li><a class="chen_sxs_cate_item" href="jobs.html"><span class="chen_sxs_cate_name">全部类型</span><em>›</em></a></li>' +
+        d.categories.slice(0, 10)
         .map(function (c) {
+          const sub = cateSub[c.name] || "热门方向";
           return '<li><a class="chen_sxs_cate_item" href="jobs.html?category=' + encodeURIComponent(c.name) + '">' +
-            '<span>' + ChenApp.esc(c.name) + '</span><em>›</em></a></li>';
+            '<span class="chen_sxs_cate_text"><span class="chen_sxs_cate_name">' + ChenApp.esc(c.name) + '</span>' +
+            '<span class="chen_sxs_cate_sub">' + ChenApp.esc(sub) + '</span></span><em>›</em></a></li>';
         }).join("");
 
-      // 精选企业大 Logo（前 4 家）
-      document.getElementById("chen_sxs_featured_logos").innerHTML = d.companies.slice(0, 4)
+      // 精选企业大 Logo（前 5 家）
+      document.getElementById("chen_sxs_featured_logos").innerHTML = d.companies.slice(0, 5)
         .map(function (c) {
           const color = c.logo_color || "#3d7eff";
           return '<a class="chen_sxs_featured_logo" href="companies-detail.html?id=' + c.id + '">' +
@@ -238,7 +261,7 @@
         }).join("");
 
       // 小 Logo 墙（5 x 2）
-      document.getElementById("chen_sxs_logo_grid").innerHTML = d.companies.slice(4, 14)
+      document.getElementById("chen_sxs_logo_grid").innerHTML = d.companies.slice(5, 15)
         .map(function (c) {
           const color = c.logo_color || "#3d7eff";
           return '<a class="chen_sxs_logo" href="companies-detail.html?id=' + c.id + '">' +

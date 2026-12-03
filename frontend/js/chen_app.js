@@ -66,13 +66,13 @@
     ).join("");
 
     const user = window.ChenAuth ? window.ChenAuth.getUser() : null;
+    const loginEntry = page === "home" ? "" : '<a class="chen_btn chen_btn_text" href="login.html">登录 / 注册</a>';
     const right = user
       ? '<span class="chen_header_user"><i class="iconfont icon-iconfonticon5"></i>' +
         ChenApp.esc(user.name || user.email) + "</span>" +
         '<a class="chen_btn chen_btn_text" href="javascript:;" id="chen_logout_btn">退出</a>' +
         '<a class="chen_btn chen_btn_ghost" href="admin/login.html">企业入口</a>'
-      : '<a class="chen_btn chen_btn_text" href="login.html">登录 / 注册</a>' +
-        '<a class="chen_btn chen_btn_ghost" href="admin/login.html">企业入口</a>';
+      : loginEntry + '<a class="chen_btn chen_btn_ghost" href="admin/login.html">企业入口</a>';
 
     const html =
       '<header class="chen_header"><div class="chen_header_inner">' +
@@ -183,15 +183,18 @@
 
   /* ================= 滚动监听与返回顶部 ================= */
   function initScrollEffects() {
-    const topBtn = document.createElement("button");
-    topBtn.className = "chen_backtop";
-    topBtn.type = "button";
-    topBtn.title = "返回顶部";
-    topBtn.innerHTML = '<i class="iconfont icon-test3"></i>';
-    topBtn.addEventListener("click", function () {
+    const tools = document.createElement("div");
+    tools.className = "chen_sxs_tools";
+    tools.innerHTML =
+      '<a href="ai-review.html" title="AI 简历诊断"><i class="iconfont icon-baocun"></i></a>' +
+      '<a href="resume.html" title="个人中心"><i class="iconfont icon-iconfonticon5"></i></a>' +
+      '<a href="about.html" title="意见反馈"><i class="iconfont icon-test2"></i></a>' +
+      '<button type="button" class="chen_sxs_tools_top" title="返回顶部"><i class="iconfont icon-test3"></i></button>';
+    document.body.appendChild(tools);
+
+    tools.querySelector(".chen_sxs_tools_top").addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-    document.body.appendChild(topBtn);
 
     let ticking = false;
     function onScroll() {
@@ -200,7 +203,6 @@
       window.requestAnimationFrame(function () {
         const header = document.querySelector(".chen_header");
         if (header) header.classList.toggle("is-scrolled", window.scrollY > 10);
-        topBtn.classList.toggle("is-show", window.scrollY > 420);
         ticking = false;
       });
     }
