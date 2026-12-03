@@ -20,9 +20,10 @@
   <section class="chen_sxs_hero chen_sxs_hero_img">
     <div class="chen_container chen_sxs_hero_inner">
       <div class="chen_sxs_banner">
-        <span class="chen_sxs_banner_tag">26-27 届毕业生校园招聘专场</span>
-        <h1>开启实习校招之旅</h1>
-        <p>实现职场弯道超车，第一份实习从这里开始</p>
+        <div class="chen_sxs_banner_ribbon">
+          <h1>26-27 届毕业生校园招聘专场</h1>
+          <p class="chen_sxs_banner_orange">开启实习校招之旅 · 实现职场弯道超车</p>
+        </div>
         <div class="chen_sxs_banner_actions">
           <a class="chen_sxs_banner_btn" href="jobs.html">立即找实习</a>
           <a class="chen_sxs_banner_ghost" href="ai-review.html">免费诊断简历</a>
@@ -218,7 +219,9 @@
       }
 
       // 分类侧栏
-      document.getElementById("chen_cate_grid").innerHTML = d.categories.slice(0, 10)
+      document.getElementById("chen_cate_grid").innerHTML =
+        '<li><a class="chen_sxs_cate_item" href="jobs.html"><span>全部类型</span><em>›</em></a></li>' +
+        d.categories.slice(0, 12)
         .map(function (c) {
           return '<li><a class="chen_sxs_cate_item" href="jobs.html?category=' + encodeURIComponent(c.name) + '">' +
             '<span>' + ChenApp.esc(c.name) + '</span><em>›</em></a></li>';

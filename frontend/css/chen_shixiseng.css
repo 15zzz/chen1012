@@ -2361,3 +2361,48 @@ body {
     linear-gradient(90deg, rgba(14, 48, 118, 0.9) 0%, rgba(24, 72, 165, 0.55) 50%, rgba(30, 82, 180, 0.08) 100%),
     url("../images/chen_promo_bg.jpg") center 32% / cover no-repeat;
 }
+
+/* 首屏标题横幅（贴近参考图蓝色横幅 + 橙色副条） */
+.chen_sxs_banner_ribbon {
+  display: inline-block;
+  padding: 14px 22px 12px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, rgba(32, 92, 205, 0.86), rgba(58, 126, 240, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 12px 28px rgba(16, 46, 108, 0.22);
+}
+
+.chen_sxs_banner_ribbon h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(12, 38, 92, 0.35);
+}
+
+.chen_sxs_banner_orange {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 14px;
+  border-radius: 4px;
+  background: #ff9f2e;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 138, 0, 0.35);
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_actions {
+  margin-top: 16px;
+}
+
+/* 横幅文字居中，贴近参考图 */
+.chen_sxs_banner_ribbon {
+  min-width: 360px;
+  text-align: center;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_actions {
+  justify-content: center;
+  max-width: 360px;
+}
