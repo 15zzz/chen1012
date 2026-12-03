@@ -70,11 +70,9 @@
       ? '<span class="chen_header_user"><i class="iconfont icon-iconfonticon5"></i>' +
         ChenApp.esc(user.name || user.email) + "</span>" +
         '<a class="chen_btn chen_btn_text" href="javascript:;" id="chen_logout_btn">退出</a>' +
-        '<a class="chen_btn chen_btn_ghost" href="admin/login.html">企业入口</a>' +
-        '<a class="chen_btn chen_btn_primary" href="jobs.html">我要找实习</a>'
+        '<a class="chen_btn chen_btn_ghost" href="admin/login.html">企业入口</a>'
       : '<a class="chen_btn chen_btn_text" href="login.html">登录 / 注册</a>' +
-        '<a class="chen_btn chen_btn_ghost" href="admin/login.html">企业入口</a>' +
-        '<a class="chen_btn chen_btn_primary" href="jobs.html">我要找实习</a>';
+        '<a class="chen_btn chen_btn_ghost" href="admin/login.html">企业入口</a>';
 
     const html =
       '<header class="chen_header"><div class="chen_header_inner">' +

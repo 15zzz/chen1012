@@ -2136,3 +2136,228 @@ body {
 .chen_sxs_siteinfo_links a:hover {
   color: var(--chen-primary);
 }
+
+/* ================= 细节打磨：更贴近参考图 ================= */
+.chen_header_inner {
+  height: 54px;
+}
+
+.chen_nav_links a {
+  font-size: 13.5px;
+  padding: 17px 0;
+}
+
+.chen_header_right .chen_btn {
+  height: 30px;
+  line-height: 30px;
+  font-size: 12.5px;
+  padding: 0 14px;
+}
+
+.chen_header_right .chen_btn_ghost {
+  border: 1px solid #cfd8e6;
+  border-radius: 15px;
+  color: #4b5563;
+}
+
+.chen_sxs_hero_img .chen_sxs_hero_inner {
+  height: 222px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_tag {
+  font-size: 11px;
+  padding: 3px 10px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner h1 {
+  margin-top: 10px;
+  font-size: 30px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner p {
+  font-size: 13px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_actions {
+  margin-top: 14px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_btn,
+.chen_sxs_hero_img .chen_sxs_banner_ghost {
+  height: 34px;
+  padding: 0 18px;
+  font-size: 12.5px;
+}
+
+.chen_sxs_login_panel {
+  width: 210px;
+}
+
+.chen_sxs_login_head {
+  height: 34px;
+  line-height: 34px;
+  font-size: 12.5px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_avatar {
+  width: 42px;
+  height: 42px;
+  margin: 8px auto 2px;
+  font-size: 17px;
+}
+
+.chen_sxs_login_rows a {
+  height: 22px;
+  line-height: 22px;
+  font-size: 11.5px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_btn {
+  height: 28px;
+  line-height: 28px;
+  font-size: 12px;
+  margin: 0 16px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_alt {
+  margin-top: 6px;
+  font-size: 10.5px;
+}
+
+.chen_sxs_searchbar button {
+  background: #5b8def;
+}
+
+.chen_sxs_searchbar button:hover {
+  background: var(--chen-primary-dark);
+}
+
+.chen_sxs_carousel {
+  height: 180px;
+}
+
+.chen_sxs_carousel .chen_carousel_slide {
+  padding: 12px 30px 40px;
+  gap: 4px;
+}
+
+.chen_sxs_carousel .chen_carousel_title {
+  font-size: 18px;
+}
+
+.chen_sxs_carousel .chen_carousel_desc {
+  font-size: 11.5px;
+}
+
+.chen_sxs_carousel .chen_carousel_more {
+  font-size: 11.5px;
+}
+
+.chen_carousel_tabs {
+  height: 32px;
+}
+
+.chen_carousel_dot {
+  font-size: 11.5px;
+}
+
+.chen_carousel_slide.chen_slide_1 {
+  background:
+    linear-gradient(90deg, rgba(18, 55, 130, 0.82) 0%, rgba(30, 82, 180, 0.42) 56%, rgba(30, 82, 180, 0.06) 100%),
+    url("../images/chen_promo_bg.jpg") center 32% / cover no-repeat;
+}
+
+.chen_sxs_featured_logo {
+  height: 50px;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo {
+  height: 46px;
+}
+
+.chen_sxs_colorbar {
+  height: 36px;
+  font-size: 12.5px;
+}
+
+.chen_sxs_job_grid .chen_job_card {
+  min-height: 168px;
+  padding: 13px 13px 11px;
+}
+
+.chen_sxs_job_grid .chen_job_title {
+  font-size: 13.5px;
+}
+
+.chen_sxs_job_grid .chen_job_salary {
+  font-size: 13.5px;
+}
+
+.chen_sxs_job_grid .chen_job_meta {
+  font-size: 12px;
+  gap: 10px;
+}
+
+.chen_sxs_job_grid .chen_job_company {
+  font-size: 11.5px;
+  padding-top: 12px;
+}
+
+.chen_sxs_job_grid .chen_tag {
+  font-size: 11px;
+  padding: 1px 8px;
+}
+
+.chen_sxs_feed {
+  border-radius: 6px;
+}
+
+.chen_sxs_feed .chen_sxs_jobs_tabs {
+  margin: 10px 0 8px;
+}
+
+.chen_sxs_feed_filters {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.chen_sxs_feed_filters a {
+  font-size: 11.5px;
+  padding: 3px 11px;
+}
+
+.chen_sxs_more_btn {
+  width: 220px;
+  height: 36px;
+  font-size: 13px;
+}
+
+/* 轮播箭头与文字避让 */
+.chen_sxs_carousel .chen_carousel_slide {
+  padding-left: 54px;
+  padding-right: 54px;
+}
+
+.chen_sxs_carousel .chen_carousel_btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.26);
+  color: #fff;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.chen_sxs_carousel .chen_carousel_prev {
+  left: 10px;
+}
+
+.chen_sxs_carousel .chen_carousel_next {
+  right: 10px;
+}
+
+.chen_carousel_slide.chen_slide_1 {
+  background:
+    linear-gradient(90deg, rgba(14, 48, 118, 0.9) 0%, rgba(24, 72, 165, 0.55) 50%, rgba(30, 82, 180, 0.08) 100%),
+    url("../images/chen_promo_bg.jpg") center 32% / cover no-repeat;
+}
