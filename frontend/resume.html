@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
 姓名：陈卓然 | 学号：24001011012 |
 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
@@ -10,6 +10,7 @@
   <title>个人中心（我的）- 大学生实习就业网页</title>
   <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chen_shixiseng.css">
 </head>
 <body data-page="resume">
 
@@ -31,7 +32,7 @@
           <div class="chen_profile_meta">
             <div><i class="iconfont icon-test2"></i><span id="chen_profile_school">南京信息工程大学</span></div>
             <div><i class="iconfont icon-test12"></i>求职意向：<span id="chen_profile_expect">前端开发 · 南京</span></div>
-            <div><i class="iconfont icon-baocun"></i>简历完整度：<span style="color:#00b98d;">85%</span></div>
+            <div><i class="iconfont icon-baocun"></i>简历完整度：<span style="color:#3d7eff;">85%</span></div>
           </div>
           <div id="chen_guest_tip" class="chen_guest_tip" style="display:none;margin-top:14px;">
             当前为游客浏览，<a href="login.html">登录</a>后可保存简历与投递记录。
@@ -155,7 +156,7 @@
       const mine = d.applications.filter(function (a) { return a.student_id === me.id; });
       document.getElementById("chen_record_body").innerHTML = mine.map(function (a) {
         const job = d.jobs.find(function (j) { return j.id === a.job_id; }) || {};
-        return "<tr><td><a href=\"jobs-detail.html?id=" + a.job_id + "\" style=\"color:#00b98d;\">" +
+        return "<tr><td><a href=\"jobs-detail.html?id=" + a.job_id + "\" style=\"color:#3d7eff;\">" +
           ChenApp.esc(job.title || "-") + "</a></td><td>" + ChenApp.esc(job.company_name || "-") +
           "</td><td>" + ChenApp.esc(a.apply_time) + "</td><td><span class=\"chen_status " +
           (statusClass[a.status] || "chen_status_pending") + "\">" + ChenApp.esc(a.status) + "</span></td></tr>";
@@ -171,7 +172,7 @@
         const wrap = document.getElementById("chen_fav_list");
         const jobs = ids.map(function (id) { return d.jobs.find(function (j) { return Number(j.id) === id; }); }).filter(Boolean);
         if (!jobs.length) {
-          wrap.innerHTML = '<div class="chen_empty" style="padding:28px 0;text-align:center;color:#9599a2;"><i class="iconfont icon-shoucang"></i> 还没有收藏职位，去 <a href="jobs.html" style="color:#00b98d;">职位列表</a> 看看吧</div>';
+          wrap.innerHTML = '<div class="chen_empty" style="padding:28px 0;text-align:center;color:#9599a2;"><i class="iconfont icon-shoucang"></i> 还没有收藏职位，去 <a href="jobs.html" style="color:#3d7eff;">职位列表</a> 看看吧</div>';
           return;
         }
         wrap.innerHTML = jobs.map(function (j) {
@@ -233,3 +234,6 @@
   </script>
 </body>
 </html>
+
+
+

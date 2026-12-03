@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
 姓名：陈卓然 | 学号：24001011012 |
 时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
@@ -10,6 +10,7 @@
   <title>职位详情 - 大学生实习就业网页</title>
   <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chen_shixiseng.css">
 </head>
 <body data-page="jobs">
 
@@ -90,7 +91,7 @@
       document.getElementById("chen_detail_aside").innerHTML =
         '<div class="chen_card">' +
           '<div class="chen_company_aside_head">' +
-            '<div class="chen_company_aside_logo" style="background:' + (company.logo_color || "#00b98d") + '">' +
+            '<div class="chen_company_aside_logo" style="background:' + (company.logo_color || "#3d7eff") + '">' +
               ChenApp.esc((company.name || job.company_name).charAt(0)) + "</div>" +
             "<div><div style=\"font-size:16px;font-weight:600;\">" + ChenApp.esc(company.name || job.company_name) + "</div>" +
             '<div style="font-size:12px;color:#9599a2;margin-top:2px;">' + ChenApp.esc(company.industry || "") + " · " + ChenApp.esc(company.scale || "") + "</div></div>" +
@@ -150,3 +151,6 @@
   </script>
 </body>
 </html>
+
+
+
