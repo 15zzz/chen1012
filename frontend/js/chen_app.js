@@ -105,12 +105,14 @@
       "<p>面向大学生的一站式实习与就业服务平台，聚合名企实习岗位，帮助同学找到合适的第一份工作。</p>" +
       "</div>" +
       '<div class="chen_footer_cols">' +
-      '<div class="chen_footer_col"><h4>找实习</h4>' +
-      '<a href="jobs.html">全部职位</a><a href="jobs.html">热门实习</a><a href="companies.html">名企招聘</a></div>' +
-      '<div class="chen_footer_col"><h4>我的</h4>' +
-      '<a href="resume.html">个人中心</a><a href="resume.html">投递记录</a><a href="ai-review.html">AI 简历诊断</a></div>' +
-      '<div class="chen_footer_col"><h4>关于</h4>' +
-      '<a href="about.html">关于本站</a><a href="about.html">项目说明</a><a href="about.html">技术栈</a></div>' +
+      '<div class="chen_footer_col"><h4>产品服务</h4>' +
+      '<a href="jobs.html">找实习</a><a href="jobs.html?job_type=%E6%A0%A1%E6%8B%9B">找校招</a><a href="companies.html">名企招聘</a><a href="ai-review.html">AI 简历诊断</a></div>' +
+      '<div class="chen_footer_col"><h4>旗下产品</h4>' +
+      '<a href="jobs.html">实习职位</a><a href="companies.html">企业列表</a><a href="resume.html">个人中心</a><a href="about.html">关于本站</a></div>' +
+      '<div class="chen_footer_col"><h4>关于我们</h4>' +
+      '<a href="about.html">关于本站</a><a href="about.html">项目说明</a><a href="about.html">技术栈</a><a href="about.html">使用指南</a></div>' +
+      '<div class="chen_footer_col"><h4>联系我们</h4>' +
+      '<a href="mailto:chenzhuoran@example.com">客服邮箱</a><a href="about.html">意见反馈</a><a href="about.html">合作洽谈</a><a href="https://github.com/15zzz/chen1012" target="_blank" rel="noopener">GitHub 仓库</a></div>' +
       "</div></div>" +
       '<div class="chen_footer_bottom">' +
       "<span>© 2026 大学生实习就业网页 · 陈卓然 24001011012</span>" +

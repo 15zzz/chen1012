@@ -990,3 +990,332 @@ body {
 .chen_pagination span.is-active {
   background: var(--chen-primary);
 }
+
+/* ================= 职位列表页（参考实习僧职位列表） ================= */
+.chen_sxs_jobs_bar {
+  background: #fff;
+  border-bottom: 1px solid #eef0f4;
+  padding: 14px 0;
+}
+
+.chen_sxs_jobs_search {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  border: 2px solid var(--chen-primary);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.chen_sxs_jobs_type {
+  width: 86px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f8ff;
+  color: var(--chen-primary);
+  font-size: 14px;
+  border-right: 1px solid #e6eeff;
+  flex-shrink: 0;
+}
+
+.chen_sxs_jobs_search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 16px;
+  font-size: 14px;
+  color: var(--chen-text);
+}
+
+.chen_sxs_jobs_search button {
+  width: 104px;
+  height: 100%;
+  border: none;
+  background: var(--chen-primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chen_sxs_jobs_search button:hover {
+  background: var(--chen-primary-dark);
+}
+
+.chen_sxs_jobs_page {
+  padding: 0 0 20px;
+}
+
+.chen_sxs_jobs_tabs {
+  display: flex;
+  align-items: center;
+  margin: 24px 0 16px;
+}
+
+.chen_sxs_tab_list {
+  display: flex;
+  gap: 30px;
+}
+
+.chen_sxs_tab_list span {
+  position: relative;
+  padding-bottom: 8px;
+  font-size: 16px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.chen_sxs_tab_list span:hover {
+  color: var(--chen-primary);
+}
+
+.chen_sxs_tab_list span.is-active {
+  color: var(--chen-primary);
+  font-weight: 700;
+}
+
+.chen_sxs_tab_list span.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 24px;
+  height: 3px;
+  margin-left: -12px;
+  border-radius: 2px;
+  background: var(--chen-primary);
+}
+
+.chen_sxs_jobs_total {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--chen-text-3);
+}
+
+.chen_sxs_jobs_total strong {
+  color: var(--chen-primary);
+  font-size: 15px;
+  margin: 0 2px;
+}
+
+/* 筛选标签 */
+.chen_sxs_filter {
+  background: #fff;
+  border: 1px solid var(--chen-border);
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 8px 16px;
+  margin: 0 0 18px;
+}
+
+.chen_sxs_filter .chen_filter_row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+.chen_sxs_filter .chen_filter_row:not(.is-always) {
+  display: none;
+}
+
+.chen_sxs_filter.is-expanded .chen_filter_row {
+  display: flex;
+}
+
+.chen_sxs_filter .chen_filter_label {
+  width: 62px;
+  flex-shrink: 0;
+  padding-top: 4px;
+  font-size: 12.5px;
+  color: var(--chen-text-3);
+}
+
+.chen_sxs_filter .chen_filter_opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_sxs_filter .chen_filter_opt {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f5f7fa;
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  color: #5f6672;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chen_sxs_filter .chen_filter_opt:hover {
+  color: var(--chen-primary);
+  background: #f0f5ff;
+}
+
+.chen_sxs_filter .chen_filter_opt.is-active {
+  background: #eef4ff;
+  border-color: #cfe0ff;
+  color: var(--chen-primary);
+  font-weight: 600;
+}
+
+.chen_sxs_filter .chen_filter_more {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px dashed #c9d4e8;
+  font-size: 12.5px;
+  color: var(--chen-text-2);
+  cursor: pointer;
+}
+
+.chen_sxs_filter .chen_filter_more:hover {
+  color: var(--chen-primary);
+  border-color: var(--chen-primary);
+}
+
+/* 三列职位卡片 */
+.chen_sxs_job_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.chen_sxs_job_grid .chen_job_card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-height: 196px;
+  padding: 18px 18px 16px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--chen-border);
+  border-radius: 8px;
+}
+
+.chen_sxs_job_grid .chen_job_card:hover {
+  border-color: #cfe0ff;
+  box-shadow: 0 8px 20px rgba(61, 126, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.chen_sxs_job_grid .chen_job_main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_sxs_job_grid .chen_job_title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chen_sxs_job_grid .chen_job_salary {
+  font-size: 15px;
+}
+
+.chen_sxs_job_grid .chen_job_badges {
+  order: 2;
+  margin-top: 10px;
+}
+
+.chen_sxs_job_grid .chen_job_meta {
+  order: 3;
+  margin-top: 10px;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.chen_sxs_job_grid .chen_job_company {
+  order: 4;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 12px;
+}
+
+.chen_sxs_job_grid .chen_job_company > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chen_sxs_job_grid .chen_job_side {
+  display: none;
+}
+
+/* 更多职位 */
+.chen_sxs_more {
+  padding: 28px 0 14px;
+  text-align: center;
+}
+
+.chen_sxs_more_btn {
+  width: 280px;
+  height: 44px;
+  border: none;
+  border-radius: 4px;
+  background: #6ea6ff;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chen_sxs_more_btn:hover {
+  background: var(--chen-primary);
+}
+
+.chen_sxs_more_btn:disabled {
+  background: #dbe6f7;
+  color: #8d9db6;
+  cursor: default;
+}
+
+/* 页脚四列 */
+.chen_footer {
+  background: #f8f9fb;
+  color: #8a9099;
+}
+
+.chen_footer_top {
+  justify-content: space-between;
+  gap: 40px;
+  border-bottom-color: #e8ebf0;
+}
+
+.chen_footer_brand .chen_logo {
+  color: #23262b;
+}
+
+.chen_footer_brand p {
+  color: #8a9099;
+}
+
+.chen_footer_cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.chen_footer_col h4 {
+  color: #33373e;
+}
+
+.chen_footer_col a {
+  color: #8a9099;
+}
+
+.chen_footer_bottom {
+  color: #9aa0aa;
+}
