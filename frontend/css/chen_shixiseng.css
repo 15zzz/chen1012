@@ -1319,3 +1319,419 @@ body {
 .chen_footer_bottom {
   color: #9aa0aa;
 }
+
+/* ================= 首页强化复刻 ================= */
+.chen_sxs_hero_img {
+  background:
+    linear-gradient(90deg, rgba(30, 78, 170, 0.62) 0%, rgba(37, 92, 196, 0.32) 46%, rgba(58, 121, 226, 0.1) 100%),
+    url("../images/chen_hero_bg.jpg") center 42% / cover no-repeat;
+}
+
+.chen_sxs_hero_img::before {
+  background: none;
+}
+
+.chen_sxs_hero_img .chen_sxs_hero_inner {
+  height: 336px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner {
+  max-width: 640px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner h1 {
+  font-size: 46px;
+  letter-spacing: 3px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner p {
+  font-size: 17px;
+}
+
+/* 登录面板 */
+.chen_sxs_login_panel {
+  width: 244px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 8px;
+  padding: 0 0 14px;
+  box-shadow: 0 16px 36px rgba(20, 52, 112, 0.22);
+  overflow: hidden;
+}
+
+.chen_sxs_login_head {
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #23262b;
+  border-bottom: 1px solid #eef0f4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 10px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_avatar {
+  width: 56px;
+  height: 56px;
+  margin: 14px auto 6px;
+  font-size: 22px;
+}
+
+.chen_sxs_login_rows {
+  padding: 2px 18px 8px;
+}
+
+.chen_sxs_login_rows a {
+  display: block;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.chen_sxs_login_rows a:hover {
+  color: var(--chen-primary);
+}
+
+.chen_sxs_login_panel .chen_sxs_login_btn {
+  height: 34px;
+  line-height: 34px;
+  margin: 4px 18px 0;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_alt {
+  margin-top: 10px;
+  font-size: 11.5px;
+}
+
+/* 侧栏简历诊断卡 */
+.chen_sxs_side {
+  padding-top: 0;
+  overflow: hidden;
+}
+
+.chen_sxs_resume_card {
+  display: block;
+  position: relative;
+  padding: 16px 16px 14px;
+  background: linear-gradient(135deg, #232a44, #33406a);
+  color: #fff;
+}
+
+.chen_sxs_resume_card strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chen_sxs_resume_card span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.chen_sxs_resume_card em {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: #3d7eff;
+  font-style: normal;
+  font-size: 12px;
+  color: #fff;
+}
+
+.chen_sxs_resume_card:hover em {
+  background: #2f6ae8;
+}
+
+.chen_sxs_side_head {
+  padding-top: 12px;
+}
+
+/* 右栏 */
+.chen_sxs_right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chen_sxs_right .chen_sxs_search_area {
+  padding: 16px 22px 16px;
+}
+
+.chen_sxs_right .chen_sxs_count {
+  font-size: 12.5px;
+}
+
+.chen_sxs_carousel {
+  height: 232px;
+  border-radius: 8px;
+  margin: 0;
+  box-shadow: none;
+}
+
+.chen_sxs_carousel .chen_carousel_slide {
+  padding: 22px 40px 46px;
+  gap: 8px;
+}
+
+.chen_sxs_carousel .chen_carousel_title {
+  font-size: 22px;
+  margin-top: 4px;
+}
+
+.chen_sxs_carousel .chen_carousel_desc {
+  font-size: 12.5px;
+  max-width: 560px;
+}
+
+.chen_sxs_carousel .chen_carousel_more {
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.chen_carousel_tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38px;
+  display: flex;
+  background: rgba(12, 18, 32, 0.62);
+  z-index: 2;
+}
+
+.chen_carousel_dot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chen_carousel_dot:last-child {
+  border-right: none;
+}
+
+.chen_carousel_dot.is-active {
+  color: #fff;
+  font-weight: 700;
+  background: rgba(61, 126, 255, 0.55);
+}
+
+/* 右栏 Logo 墙 */
+.chen_sxs_logo_block {
+  background: #fff;
+  border: 1px solid var(--chen-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chen_sxs_featured_logos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.chen_sxs_featured_logo {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-right: 1px solid #f0f2f6;
+  transition: background 0.15s;
+}
+
+.chen_sxs_featured_logo:last-child {
+  border-right: none;
+}
+
+.chen_sxs_featured_logo:hover {
+  background: #f8faff;
+}
+
+.chen_sxs_featured_mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.chen_sxs_featured_name {
+  font-size: 14px;
+  font-weight: 700;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo_grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: none;
+  border-radius: 0;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo {
+  height: 56px;
+  padding: 0 12px;
+  gap: 8px;
+  border-right: 1px solid #f4f5f8;
+  border-bottom: 1px solid #f4f5f8;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo:nth-child(5n) {
+  border-right: none;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo:nth-child(n + 6) {
+  border-bottom: none;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo_mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo_name {
+  font-size: 12.5px;
+  max-width: 92px;
+}
+
+/* 三色通栏 */
+.chen_sxs_colorbars {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.chen_sxs_colorbar {
+  flex: 1;
+  height: 44px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+.chen_sxs_colorbar:hover {
+  opacity: 0.92;
+}
+
+.chen_sxs_colorbar i {
+  font-size: 15px;
+}
+
+.chen_sxs_colorbar.green {
+  background: #35c98a;
+}
+
+.chen_sxs_colorbar.blue {
+  background: #5b8def;
+}
+
+.chen_sxs_colorbar.orange {
+  background: #ffb02e;
+}
+
+/* 职位信息流 */
+.chen_sxs_feed {
+  margin-top: 24px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0 20px 6px;
+}
+
+.chen_sxs_feed .chen_sxs_jobs_tabs {
+  margin: 16px 0 12px;
+}
+
+.chen_sxs_feed .chen_sxs_tab_list span {
+  font-size: 15px;
+}
+
+.chen_sxs_feed .chen_sxs_jobs_total {
+  color: var(--chen-text-3);
+  font-size: 13px;
+}
+
+.chen_sxs_feed_filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #f2f4f8;
+  margin-bottom: 16px;
+}
+
+.chen_sxs_feed_filters a {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #f5f7fa;
+  font-size: 12.5px;
+  color: #5f6672;
+}
+
+.chen_sxs_feed_filters a:hover {
+  color: var(--chen-primary);
+}
+
+.chen_sxs_feed_filters a.is-active {
+  background: #eef4ff;
+  color: var(--chen-primary);
+  font-weight: 600;
+}
+
+.chen_sxs_feed_filters a.more {
+  margin-left: auto;
+  background: transparent;
+  color: var(--chen-text-3);
+}
+
+.chen_sxs_feed .chen_sxs_more {
+  padding: 20px 0 16px;
+}
+
+/* 首页小屏内容宽度保持 1200 */
+.chen_sxs_main {
+  align-items: stretch;
+}
+
+.chen_sxs_main,
+.chen_sxs_feed,
+.chen_sxs_colorbars,
+.chen_sxs_jobs_bar .chen_container {
+  box-sizing: border-box;
+}
+
+.chen_carousel_slide.chen_slide_4 {
+  background: linear-gradient(110deg, #4b3fd8, #6b6bff 60%, #a78bfa);
+}

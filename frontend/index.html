@@ -2,7 +2,8 @@
 <!--
 姓名：陈卓然 | 学号：24001011012 |
 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-说明：首页——参考实习僧 PC 端布局重做（蓝色渐变首屏 + 分类侧栏 + 搜索面板 + 名企墙 + 三色快捷入口）。
+说明：首页——按参考截图复刻：蓝色校园招聘海报、登录面板、左侧分类与简历诊断、搜索面板、
+      企业 Logo 墙、三色通栏、三列职位信息流与四列页脚。
 -->
 <html lang="zh-CN">
 <head>
@@ -15,34 +16,27 @@
 </head>
 <body data-page="home">
 
-  <!-- ===== 首屏：蓝色渐变 banner + 登录卡片 ===== -->
-  <section class="chen_sxs_hero">
-    <div class="chen_sxs_hero_deco" aria-hidden="true">
-      <span class="chen_sxs_cloud c1"></span>
-      <span class="chen_sxs_cloud c2"></span>
-      <span class="chen_sxs_cloud c3"></span>
-      <span class="chen_sxs_ring"></span>
-    </div>
+  <!-- ===== 首屏海报 ===== -->
+  <section class="chen_sxs_hero chen_sxs_hero_img">
     <div class="chen_container chen_sxs_hero_inner">
       <div class="chen_sxs_banner">
-        <span class="chen_sxs_banner_tag">2026-2027 校园招聘季</span>
-        <h1>好实习，<em>从这里开始</em></h1>
-        <p>汇聚名企实习岗位 · AI 简历诊断 · 让第一份实习更靠谱</p>
+        <span class="chen_sxs_banner_tag">26-27 届毕业生校园招聘专场</span>
+        <h1>开启实习校招之旅</h1>
+        <p>实现职场弯道超车，第一份实习从这里开始</p>
         <div class="chen_sxs_banner_actions">
-          <a class="chen_sxs_banner_btn" href="jobs.html">开始找实习</a>
+          <a class="chen_sxs_banner_btn" href="jobs.html">立即找实习</a>
           <a class="chen_sxs_banner_ghost" href="ai-review.html">免费诊断简历</a>
-        </div>
-        <div class="chen_sxs_banner_stats">
-          <span><strong id="chen_stat_jobs">0</strong> 个在招职位</span>
-          <span><strong id="chen_stat_companies">0</strong> 家合作企业</span>
-          <span><strong id="chen_stat_students">0</strong> 名同学在使用</span>
         </div>
       </div>
 
-      <div class="chen_sxs_login_card" id="chen_sxs_login_card">
+      <div class="chen_sxs_login_panel" id="chen_sxs_login_card">
+        <div class="chen_sxs_login_head">学生登录</div>
         <div class="chen_sxs_login_avatar">实</div>
-        <div class="chen_sxs_login_title">学生登录</div>
-        <p>登录后可投递简历、查看投递进度</p>
+        <div class="chen_sxs_login_rows">
+          <a href="login.html">验证码登录</a>
+          <a href="login.html">微信登录</a>
+          <a href="login.html">QQ 登录</a>
+        </div>
         <a class="chen_sxs_login_btn" href="login.html">立即登录</a>
         <div class="chen_sxs_login_alt">
           <a href="register.html">注册账号</a><span>|</span><a href="admin/login.html">企业入口</a>
@@ -51,132 +45,117 @@
     </div>
   </section>
 
-  <!-- ===== 主体：分类侧栏 + 搜索面板 ===== -->
+  <!-- ===== 分类侧栏 + 搜索 + 轮播 ===== -->
   <div class="chen_container chen_sxs_main">
     <aside class="chen_sxs_side">
+      <a class="chen_sxs_resume_card" href="ai-review.html">
+        <strong>简历诊断</strong>
+        <span>100+ 企业官网</span>
+        <em>立即测评 ›</em>
+      </a>
       <div class="chen_sxs_side_head"><span>职位分类</span><a href="jobs.html">全部 ›</a></div>
       <ul class="chen_sxs_cate_list" id="chen_cate_grid"></ul>
-      <a class="chen_sxs_ai_card" href="ai-review.html">
-        <strong>AI 简历诊断</strong>
-        <span>算法评分 + 大模型建议</span>
-        <em>立即体验 ›</em>
-      </a>
     </aside>
 
-    <div class="chen_sxs_search_area">
-      <div class="chen_sxs_count">共计 <strong id="chen_sxs_job_total">0</strong> 个实习职位，等你来投</div>
-      <div class="chen_sxs_searchbar">
-        <span class="chen_sxs_search_type">实习</span>
-        <input id="chen_home_keyword" type="text" placeholder="请输入感兴趣的实习岗位、公司">
-        <div class="chen_sxs_search_city">
-          <i class="iconfont icon-test12"></i>
-          <input id="chen_home_city" type="text" placeholder="城市">
+    <div class="chen_sxs_right">
+      <div class="chen_sxs_search_area">
+        <div class="chen_sxs_count">共计 <strong id="chen_sxs_job_total">0</strong> 个职位</div>
+        <div class="chen_sxs_searchbar">
+          <span class="chen_sxs_search_type">实习</span>
+          <input id="chen_home_keyword" type="text" placeholder="请输入您期望的实习岗位、公司">
+          <div class="chen_sxs_search_city">
+            <i class="iconfont icon-test12"></i>
+            <input id="chen_home_city" type="text" placeholder="城市">
+          </div>
+          <button type="button" id="chen_home_search">搜索</button>
         </div>
-        <button type="button" id="chen_home_search">搜索</button>
+        <div class="chen_sxs_hot">
+          <span>热门搜索：</span>
+          <a href="jobs.html?keyword=运营">运营</a>
+          <a href="jobs.html?keyword=人力资源">人力资源</a>
+          <a href="jobs.html?keyword=产品">产品</a>
+          <a href="jobs.html?keyword=数据">数据</a>
+          <a href="jobs.html?keyword=市场营销">市场营销</a>
+          <a href="jobs.html?keyword=行政">行政</a>
+        </div>
+        <div class="chen_search_history" id="chen_search_history"></div>
       </div>
 
-      <div class="chen_sxs_hot">
-        <span>热门搜索：</span>
-        <a href="jobs.html?keyword=前端">前端开发</a>
-        <a href="jobs.html?keyword=算法">算法工程师</a>
-        <a href="jobs.html?keyword=产品">产品经理</a>
-        <a href="jobs.html?keyword=设计">UI设计</a>
-        <a href="jobs.html?keyword=运营">内容运营</a>
-      </div>
-
-      <div class="chen_search_history" id="chen_search_history"></div>
-
-      <div class="chen_sxs_quick">
-        <a class="chen_sxs_quick_card q_blue" href="jobs.html">
-          <strong>26-27 届校招职位</strong>
-          <span>名企实习集中放送</span>
-          <em>去投递 ›</em>
-        </a>
-        <a class="chen_sxs_quick_card q_green" href="ai-review.html">
-          <strong>AI 简历诊断</strong>
-          <span>找到简历与岗位的差距</span>
-          <em>去诊断 ›</em>
-        </a>
-        <a class="chen_sxs_quick_card q_orange" href="companies.html">
-          <strong>名企直招</strong>
-          <span>20 家优质企业任你选</span>
-          <em>看企业 ›</em>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== 精选专题轮播 ===== -->
-  <section class="chen_section chen_carousel_section">
-    <div class="chen_container">
-      <div class="chen_carousel" id="chen_carousel">
+      <!-- 专题轮播 -->
+      <div class="chen_carousel chen_sxs_carousel" id="chen_carousel">
         <div class="chen_carousel_track" id="chen_carousel_track">
           <a class="chen_carousel_slide chen_slide_1" href="jobs.html?category=%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91">
             <span class="chen_carousel_tag">前端专场</span>
             <h2 class="chen_carousel_title">大厂前端实习，从第一行代码开始</h2>
-            <p class="chen_carousel_desc">字节、腾讯、小米等名企前端岗位集中放送，配套组件库与工程化实践，帮你在真实项目中成长。</p>
+            <p class="chen_carousel_desc">字节、腾讯、小米等名企前端岗位集中放送，帮你在真实项目中成长。</p>
             <span class="chen_carousel_more">查看前端职位 ›</span>
           </a>
           <a class="chen_carousel_slide chen_slide_2" href="ai-review.html">
             <span class="chen_carousel_tag">AI 新能力</span>
             <h2 class="chen_carousel_title">AI 简历诊断：算法评分 + 大模型建议</h2>
-            <p class="chen_carousel_desc">粘贴简历、选择目标岗位，立刻得到技能覆盖、缺失关键词与三条优先修改建议，拒绝盲目投递。</p>
+            <p class="chen_carousel_desc">粘贴简历、选择目标岗位，立刻得到技能覆盖、缺失关键词与修改建议。</p>
             <span class="chen_carousel_more">免费诊断简历 ›</span>
           </a>
           <a class="chen_carousel_slide chen_slide_3" href="companies.html">
             <span class="chen_carousel_tag">名企招聘</span>
             <h2 class="chen_carousel_title">20 家优质企业，等你来投</h2>
-            <p class="chen_carousel_desc">覆盖互联网、人工智能、智能硬件、金融科技等行业，企业简介与在招职位一站查看。</p>
+            <p class="chen_carousel_desc">覆盖互联网、人工智能、智能硬件、金融科技等行业，一站查看企业与职位。</p>
             <span class="chen_carousel_more">浏览名企 ›</span>
+          </a>
+          <a class="chen_carousel_slide chen_slide_4" href="companies.html">
+            <span class="chen_carousel_tag">名企直招</span>
+            <h2 class="chen_carousel_title">名企实习直招，简历直达 HR</h2>
+            <p class="chen_carousel_desc">企业主页与在招职位集中展示，投递进度随时可查。</p>
+            <span class="chen_carousel_more">查看名企 ›</span>
           </a>
         </div>
         <button class="chen_carousel_btn chen_carousel_prev" id="chen_carousel_prev" type="button" aria-label="上一张">‹</button>
         <button class="chen_carousel_btn chen_carousel_next" id="chen_carousel_next" type="button" aria-label="下一张">›</button>
-        <div class="chen_carousel_dots" id="chen_carousel_dots"></div>
+        <div class="chen_carousel_tabs" id="chen_carousel_dots"></div>
+      </div>
+
+      <!-- 名企 Logo 墙（右栏内，与参考图一致） -->
+      <div class="chen_sxs_logo_block">
+        <div class="chen_sxs_featured_logos" id="chen_sxs_featured_logos"></div>
+        <div class="chen_sxs_logo_grid" id="chen_sxs_logo_grid"></div>
       </div>
     </div>
+  </div>
+
+  <!-- ===== 三色通栏 ===== -->
+  <section class="chen_container chen_sxs_colorbars">
+    <a class="chen_sxs_colorbar green" href="jobs.html">
+      <i class="iconfont icon-test1"></i><span>26-27 届校招职位合集</span>
+    </a>
+    <a class="chen_sxs_colorbar blue" href="ai-review.html">
+      <i class="iconfont icon-baocun"></i><span>AI 简历诊断护航计划</span>
+    </a>
+    <a class="chen_sxs_colorbar orange" href="companies.html">
+      <i class="iconfont icon-jiju"></i><span>最新名企实习直投</span>
+    </a>
   </section>
 
-  <!-- ===== 名企墙 ===== -->
-  <section class="chen_section">
-    <div class="chen_container">
-      <div class="chen_section_head">
-        <h2 class="chen_section_title">名企实习，一站直投<span class="chen_section_desc">已入驻企业实时在招</span></h2>
-        <a class="chen_link_more" href="companies.html">查看全部企业 ›</a>
+  <!-- ===== 职位信息流 ===== -->
+  <section class="chen_container chen_sxs_feed">
+    <div class="chen_sxs_jobs_tabs">
+      <div class="chen_sxs_tab_list" id="chen_feed_tabs">
+        <span data-sort="default" class="is-active">热门职位</span>
+        <span data-sort="newest">最新职位</span>
       </div>
-      <div class="chen_sxs_logo_grid" id="chen_sxs_logo_grid"></div>
+      <a class="chen_sxs_jobs_total" href="jobs.html">查看更多职位 ›</a>
     </div>
-  </section>
 
-  <!-- ===== 职位分类 ===== -->
-  <section class="chen_section">
-    <div class="chen_container">
-      <div class="chen_section_head">
-        <h2 class="chen_section_title">热门职位分类<span class="chen_section_desc">按你感兴趣的方向快速筛选</span></h2>
-      </div>
-      <div class="chen_cate_grid" id="chen_home_cate_grid"></div>
+    <div class="chen_sxs_feed_filters">
+      <a class="is-active" href="jobs.html">全部</a>
+      <a href="jobs.html?job_type=%E5%AE%9E%E4%B9%A0">实习职位</a>
+      <a href="jobs.html?job_type=%E6%A0%A1%E6%8B%9B">校招职位</a>
+      <a class="more" href="jobs.html">更多筛选 ›</a>
     </div>
-  </section>
 
-  <!-- ===== 热门实习 ===== -->
-  <section class="chen_section">
-    <div class="chen_container">
-      <div class="chen_section_head">
-        <h2 class="chen_section_title">热门实习</h2>
-        <a class="chen_link_more" href="jobs.html">查看全部职位 ›</a>
-      </div>
-      <div class="chen_job_list" id="chen_hot_jobs"></div>
-    </div>
-  </section>
+    <div class="chen_sxs_job_grid" id="chen_hot_jobs"></div>
 
-  <!-- ===== 名企推荐 ===== -->
-  <section class="chen_section">
-    <div class="chen_container">
-      <div class="chen_section_head">
-        <h2 class="chen_section_title">名企推荐</h2>
-        <a class="chen_link_more" href="companies.html">查看全部企业 ›</a>
-      </div>
-      <div class="chen_company_grid" id="chen_hot_companies"></div>
+    <div class="chen_sxs_more">
+      <a class="chen_sxs_more_btn" href="jobs.html" style="display:inline-flex;align-items:center;justify-content:center;">更多职位</a>
     </div>
   </section>
 
@@ -245,8 +224,9 @@
   <script>
     document.addEventListener("chen:ready", function (e) {
       const d = e.detail;
+      let feedJobs = d.jobs.slice();
 
-      // 首屏统计数字递增
+      // 统计数字
       function countUp(el, target, suffix) {
         if (!el) return;
         const start = performance.now();
@@ -259,60 +239,69 @@
         }
         requestAnimationFrame(step);
       }
-      countUp(document.getElementById("chen_stat_jobs"), d.jobs.length * 12, "+");
-      countUp(document.getElementById("chen_stat_companies"), d.companies.length * 9, "+");
-      countUp(document.getElementById("chen_stat_students"), 10000, "+");
       countUp(document.getElementById("chen_sxs_job_total"), d.jobs.length * 12, "+");
 
-      // 登录卡片：已登录时切换为用户信息
+      // 登录面板：已登录显示用户
       const user = window.ChenAuth ? window.ChenAuth.getUser() : null;
       const loginCard = document.getElementById("chen_sxs_login_card");
       if (user && loginCard) {
-        const name = ChenApp.esc(user.name || user.email);
         loginCard.innerHTML =
+          '<div class="chen_sxs_login_head">' + ChenApp.esc(user.name || user.email) + "</div>" +
           '<div class="chen_sxs_login_avatar">' + ChenApp.esc((user.name || "我").charAt(0)) + "</div>" +
-          '<div class="chen_sxs_login_title">' + name + "</div>" +
-          "<p>欢迎回来，继续寻找适合你的实习</p>" +
+          '<p style="text-align:center;font-size:12px;color:#9aa0aa;margin-top:6px;">欢迎回来</p>' +
           '<a class="chen_sxs_login_btn" href="resume.html">进入个人中心</a>' +
           '<div class="chen_sxs_login_alt"><a href="ai-review.html">AI 简历诊断</a><span>|</span><a href="admin/login.html">企业入口</a></div>';
       }
 
-      // 侧栏分类
+      // 分类侧栏
       document.getElementById("chen_cate_grid").innerHTML = d.categories.slice(0, 10)
         .map(function (c) {
           return '<li><a class="chen_sxs_cate_item" href="jobs.html?category=' + encodeURIComponent(c.name) + '">' +
-            '<i class="iconfont ' + c.icon + '"></i><span>' + ChenApp.esc(c.name) + '</span><em>›</em></a></li>';
+            '<span>' + ChenApp.esc(c.name) + '</span><em>›</em></a></li>';
         }).join("");
 
-      // 分类卡片区
-      document.getElementById("chen_home_cate_grid").innerHTML = d.categories.slice(0, 10)
+      // 精选企业大 Logo（前 4 家）
+      document.getElementById("chen_sxs_featured_logos").innerHTML = d.companies.slice(0, 4)
         .map(function (c) {
-          return '<a class="chen_cate_item" href="jobs.html?category=' + encodeURIComponent(c.name) + '">' +
-            '<i class="iconfont ' + c.icon + '"></i>' + ChenApp.esc(c.name) + '</a>';
+          const color = c.logo_color || "#3d7eff";
+          return '<a class="chen_sxs_featured_logo" href="companies-detail.html?id=' + c.id + '">' +
+            '<span class="chen_sxs_featured_mark" style="background:' + color + '">' +
+            ChenApp.esc((c.name || "?").charAt(0)) + "</span>" +
+            '<span class="chen_sxs_featured_name" style="color:' + color + '">' + ChenApp.esc(c.name) + "</span></a>";
         }).join("");
 
-      // 名企墙
-      document.getElementById("chen_sxs_logo_grid").innerHTML = d.companies.slice(0, 10)
+      // 小 Logo 墙（5 x 2）
+      document.getElementById("chen_sxs_logo_grid").innerHTML = d.companies.slice(4, 14)
         .map(function (c) {
           const color = c.logo_color || "#3d7eff";
           return '<a class="chen_sxs_logo" href="companies-detail.html?id=' + c.id + '">' +
             '<span class="chen_sxs_logo_mark" style="background:' + color + '1a;color:' + color + '">' +
             ChenApp.esc((c.name || "?").charAt(0)) + "</span>" +
-            '<span class="chen_sxs_logo_name">' + ChenApp.esc(c.name) + "</span>" +
-            '<span class="chen_sxs_logo_sub">' + ChenApp.esc(c.industry) + "</span></a>";
+            '<span class="chen_sxs_logo_name">' + ChenApp.esc(c.name) + "</span></a>";
         }).join("");
 
-      // 热门职位
-      document.getElementById("chen_hot_jobs").innerHTML = d.jobs.slice(0, 6)
-        .map(function (j) { return ChenApp.jobCard(j, ChenApp.findCompany(j.company_id)); })
-        .join("");
+      // 职位信息流
+      function renderFeed() {
+        document.getElementById("chen_hot_jobs").innerHTML = feedJobs.slice(0, 9)
+          .map(function (j) { return ChenApp.jobCard(j, ChenApp.findCompany(j.company_id)); })
+          .join("");
+      }
+      renderFeed();
 
-      // 名企
-      document.getElementById("chen_hot_companies").innerHTML = d.companies.slice(0, 8)
-        .map(function (c) { return ChenApp.companyCard(c); })
-        .join("");
+      document.getElementById("chen_feed_tabs").addEventListener("click", function (ev) {
+        const tab = ev.target.closest("span[data-sort]");
+        if (!tab) return;
+        Array.prototype.forEach.call(this.children, function (el) { el.classList.remove("is-active"); });
+        tab.classList.add("is-active");
+        if (tab.dataset.sort === "newest") {
+          feedJobs = d.jobs.slice().sort(function (a, b) { return a.publish_time < b.publish_time ? 1 : -1; });
+        } else {
+          feedJobs = d.jobs.slice();
+        }
+        renderFeed();
+      });
 
-      // 搜索历史（localStorage）
+      // 搜索历史
       const HISTORY_KEY = "chen_search_history";
       function readHistory() {
         try {
@@ -356,7 +345,6 @@
         }
       });
 
-      // 搜索跳转
       function goSearch() {
         const kw = document.getElementById("chen_home_keyword").value.trim();
         const city = document.getElementById("chen_home_city").value.trim();
@@ -377,8 +365,9 @@
       const total = track.children.length;
       let index = 0;
       let timer = null;
+      const tabNames = ["金融咨询", "央国企", "寒假实习", "名企"];
       dots.innerHTML = Array.from({ length: total }).map(function (_, i) {
-        return '<span class="chen_carousel_dot' + (i === 0 ? " is-active" : "") + '" data-i="' + i + '"></span>';
+        return '<span class="chen_carousel_dot' + (i === 0 ? " is-active" : "") + '" data-i="' + i + '">' + tabNames[i] + "</span>";
       }).join("");
       function goSlide(i) {
         index = (i + total) % total;
