@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
 姓名：陈卓然 | 学号：24001011012 |
 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
@@ -159,61 +159,25 @@
     </div>
   </section>
 
-  <!-- ===== 项目信息与站点导航 ===== -->
-  <section class="chen_section">
-    <div class="chen_container">
-      <div class="chen_section_head">
-        <h2 class="chen_section_title">项目信息与站点导航</h2>
-      </div>
-      <div class="chen_card">
-        <table class="chen_info_table">
-          <tr><th>项目名称</th><td>大学生实习就业网页</td></tr>
-          <tr><th>项目类别</th><td>自选 / 模仿（参考实习僧，PC 端）</td></tr>
-          <tr><th>姓名 / 学号</th><td>陈卓然 / 24001011012</td></tr>
-          <tr><th>技术栈</th><td>原生 HTML / CSS / JavaScript + Supabase + Edge Function</td></tr>
-          <tr><th>前端页面</th><td>10 个前台页面 + 6 个后台管理页面</td></tr>
-        </table>
-        <div style="margin-top:22px;">
-          <h3 style="font-size:15px;margin-bottom:14px;">全部页面入口</h3>
-          <div class="chen_nav_grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
-            <a class="chen_page_entry" href="jobs.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">实习职位</strong>
-              <span style="font-size:12px;color:#9599a2;">筛选 · 搜索 · 分页</span>
-            </a>
-            <a class="chen_page_entry" href="companies.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">名企招聘</strong>
-              <span style="font-size:12px;color:#9599a2;">企业列表 · 行业筛选</span>
-            </a>
-            <a class="chen_page_entry" href="ai-review.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">AI 简历诊断</strong>
-              <span style="font-size:12px;color:#9599a2;">算法评分 · AI 建议</span>
-            </a>
-            <a class="chen_page_entry" href="resume.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">个人中心（我的）</strong>
-              <span style="font-size:12px;color:#9599a2;">简历 · 投递 · 后台入口</span>
-            </a>
-            <a class="chen_page_entry" href="login.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">登录</strong>
-              <span style="font-size:12px;color:#9599a2;">验证码 · 登录态保持</span>
-            </a>
-            <a class="chen_page_entry" href="register.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">注册</strong>
-              <span style="font-size:12px;color:#9599a2;">表单校验 · 创建账号</span>
-            </a>
-            <a class="chen_page_entry" href="about.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">关于本站</strong>
-              <span style="font-size:12px;color:#9599a2;">项目说明 · 技术栈</span>
-            </a>
-            <a class="chen_page_entry" href="admin/login.html" style="border:1px solid #e8eaed;border-radius:10px;padding:14px 16px;">
-              <strong style="display:block;font-size:14px;">后台管理</strong>
-              <span style="font-size:12px;color:#9599a2;">登录 · 数据管理</span>
-            </a>
-          </div>
-        </div>
-      </div>
+  <!-- ===== 站点信息与全部页面入口 ===== -->
+  <section class="chen_container chen_sxs_siteinfo">
+    <div class="chen_sxs_siteinfo_main">
+      <strong>大学生实习就业网页</strong>
+      <span>陈卓然 · 24001011012 · 原生 HTML/CSS/JS + Supabase + Edge Function</span>
+    </div>
+    <div class="chen_sxs_siteinfo_links">
+      <a href="jobs.html">实习职位</a>
+      <a href="companies.html">名企招聘</a>
+      <a href="jobs-detail.html?id=1">职位详情</a>
+      <a href="companies-detail.html?id=1">企业详情</a>
+      <a href="ai-review.html">AI 简历诊断</a>
+      <a href="resume.html">个人中心</a>
+      <a href="login.html">登录</a>
+      <a href="register.html">注册</a>
+      <a href="about.html">关于本站</a>
+      <a href="admin/login.html">后台管理</a>
     </div>
   </section>
-
   <script src="js/supabase.js"></script>
   <script src="js/chen_config.js"></script>
   <script src="js/chen_data.js"></script>
@@ -397,3 +361,4 @@
   </script>
 </body>
 </html>
+

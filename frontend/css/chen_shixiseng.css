@@ -1735,3 +1735,404 @@ body {
 .chen_carousel_slide.chen_slide_4 {
   background: linear-gradient(110deg, #4b3fd8, #6b6bff 60%, #a78bfa);
 }
+
+/* ================= 对齐参考图：紧凑尺寸与自适应宽度 ================= */
+body {
+  min-width: 960px;
+}
+
+.chen_container,
+.chen_header_inner {
+  width: calc(100% - 40px);
+  max-width: 1200px;
+}
+
+.chen_header_inner {
+  height: 56px;
+  gap: 20px;
+}
+
+.chen_logo {
+  font-size: 18px;
+}
+
+.chen_logo_mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.chen_nav_links {
+  gap: 22px;
+}
+
+.chen_nav_links a {
+  font-size: 14px;
+  padding: 18px 0;
+}
+
+.chen_header_right .chen_btn {
+  height: 32px;
+  line-height: 32px;
+  font-size: 13px;
+  padding: 0 14px;
+}
+
+/* 首屏压缩到参考图高度 */
+.chen_sxs_hero_img .chen_sxs_hero_inner {
+  height: 236px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_tag {
+  font-size: 12px;
+  padding: 4px 12px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner h1 {
+  margin-top: 12px;
+  font-size: 34px;
+  letter-spacing: 2px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_actions {
+  margin-top: 16px;
+  gap: 10px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner_btn,
+.chen_sxs_hero_img .chen_sxs_banner_ghost {
+  height: 36px;
+  padding: 0 20px;
+  font-size: 13px;
+}
+
+.chen_sxs_login_panel {
+  width: 220px;
+  padding-bottom: 10px;
+}
+
+.chen_sxs_login_head {
+  height: 36px;
+  line-height: 36px;
+  font-size: 13px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_avatar {
+  width: 46px;
+  height: 46px;
+  margin: 10px auto 4px;
+  font-size: 18px;
+}
+
+.chen_sxs_login_rows {
+  padding: 0 16px 6px;
+}
+
+.chen_sxs_login_rows a {
+  height: 24px;
+  line-height: 24px;
+  font-size: 12px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_btn {
+  height: 30px;
+  line-height: 30px;
+  margin: 2px 16px 0;
+  font-size: 12.5px;
+}
+
+.chen_sxs_login_panel .chen_sxs_login_alt {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+/* 主体上移量减小 */
+.chen_sxs_main {
+  margin-top: -16px;
+  gap: 14px;
+}
+
+.chen_sxs_side {
+  width: 220px;
+}
+
+.chen_sxs_resume_card {
+  padding: 12px 14px;
+}
+
+.chen_sxs_resume_card strong {
+  font-size: 15px;
+}
+
+.chen_sxs_side_head {
+  padding: 10px 14px 6px;
+  font-size: 14px;
+}
+
+.chen_sxs_cate_item {
+  height: 30px;
+  font-size: 13px;
+}
+
+/* 搜索区改为参考图的平面布局 */
+.chen_sxs_right {
+  gap: 10px;
+}
+
+.chen_sxs_right .chen_sxs_search_area {
+  padding: 0 0 4px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.chen_sxs_count {
+  font-size: 12px;
+}
+
+.chen_sxs_count strong {
+  font-size: 16px;
+}
+
+.chen_sxs_searchbar {
+  height: 40px;
+  margin-top: 8px;
+  border-width: 1px;
+}
+
+.chen_sxs_search_type {
+  width: 72px;
+  font-size: 13px;
+}
+
+.chen_sxs_searchbar > input#chen_home_keyword {
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.chen_sxs_search_city {
+  display: none;
+}
+
+.chen_sxs_searchbar button {
+  width: 86px;
+  font-size: 14px;
+}
+
+.chen_sxs_hot {
+  margin-top: 8px;
+  gap: 12px;
+  font-size: 12px;
+}
+
+/* 轮播尺寸 */
+.chen_sxs_carousel {
+  height: 196px;
+}
+
+.chen_sxs_carousel .chen_carousel_slide {
+  padding: 16px 32px 42px;
+  gap: 6px;
+}
+
+.chen_sxs_carousel .chen_carousel_tag {
+  padding: 3px 10px;
+  font-size: 11px;
+}
+
+.chen_sxs_carousel .chen_carousel_title {
+  font-size: 19px;
+  margin-top: 2px;
+}
+
+.chen_sxs_carousel .chen_carousel_desc {
+  font-size: 12px;
+  max-width: 520px;
+}
+
+.chen_sxs_carousel .chen_carousel_more {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.chen_carousel_tabs {
+  height: 34px;
+}
+
+.chen_carousel_dot {
+  font-size: 12px;
+}
+
+/* Logo 墙与三色条压缩 */
+.chen_sxs_featured_logo {
+  height: 52px;
+}
+
+.chen_sxs_featured_mark {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+.chen_sxs_featured_name {
+  font-size: 13px;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo {
+  height: 48px;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo_mark {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.chen_sxs_logo_block .chen_sxs_logo_name {
+  font-size: 12px;
+}
+
+.chen_sxs_colorbars {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chen_sxs_colorbar {
+  height: 38px;
+  font-size: 13px;
+}
+
+/* 职位流压缩 */
+.chen_sxs_feed {
+  margin-top: 16px;
+  padding: 0 16px 4px;
+}
+
+.chen_sxs_feed .chen_sxs_jobs_tabs {
+  margin: 12px 0 10px;
+}
+
+.chen_sxs_feed .chen_sxs_tab_list span {
+  font-size: 14px;
+  padding-bottom: 6px;
+}
+
+.chen_sxs_feed_filters {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.chen_sxs_feed_filters a {
+  padding: 3px 12px;
+  font-size: 12px;
+}
+
+.chen_sxs_job_grid {
+  gap: 12px;
+}
+
+.chen_sxs_job_grid .chen_job_card {
+  min-height: 176px;
+  padding: 14px 14px 12px;
+}
+
+.chen_sxs_job_grid .chen_job_title {
+  font-size: 14px;
+}
+
+.chen_sxs_job_grid .chen_job_salary {
+  font-size: 14px;
+}
+
+.chen_sxs_feed .chen_sxs_more {
+  padding: 14px 0 10px;
+}
+
+.chen_sxs_more_btn {
+  height: 38px;
+  font-size: 14px;
+}
+
+/* 中等宽度下头部收紧 */
+@media (max-width: 1120px) {
+  .chen_nav_links {
+    gap: 16px;
+  }
+
+  .chen_header_right .chen_btn {
+    padding: 0 10px;
+  }
+}
+
+/* ================= 二次对齐参考图 ================= */
+:root {
+  --chen-bg: #ffffff;
+}
+
+body {
+  background: #fff;
+}
+
+.chen_sxs_hero_img {
+  background:
+    linear-gradient(90deg, rgba(30, 78, 170, 0.6) 0%, rgba(37, 92, 196, 0.26) 48%, rgba(58, 121, 226, 0.06) 100%),
+    url("../images/chen_hero_bg.jpg") center 74% / cover no-repeat;
+}
+
+.chen_sxs_hero_img .chen_sxs_hero_inner {
+  height: 248px;
+}
+
+.chen_sxs_hero_img .chen_sxs_banner h1 {
+  font-size: 32px;
+}
+
+.chen_sxs_feed {
+  border: 1px solid #eef0f4;
+}
+
+.chen_sxs_siteinfo {
+  margin: 28px auto 0;
+  padding: 18px 22px;
+  border-top: 1px solid #eef0f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.chen_sxs_siteinfo_main strong {
+  display: block;
+  font-size: 13px;
+  color: #33373e;
+}
+
+.chen_sxs_siteinfo_main span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #9aa0aa;
+}
+
+.chen_sxs_siteinfo_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: flex-end;
+}
+
+.chen_sxs_siteinfo_links a {
+  font-size: 12px;
+  color: #8a9099;
+}
+
+.chen_sxs_siteinfo_links a:hover {
+  color: var(--chen-primary);
+}
