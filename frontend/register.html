@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>注册 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+
+  <main class="chen_auth_page">
+    <div class="chen_container">
+      <div class="chen_auth_card">
+        <aside class="chen_auth_aside">
+          <div>
+            <h2>创建账号，<br>让好机会找到你</h2>
+            <p>注册后即可维护简历、投递岗位、收藏职位，并免费使用 AI 简历诊断，看看自己离目标岗位还差什么。</p>
+            <ul>
+              <li><i class="iconfont icon-anquan"></i>密码由数据库加密存储</li>
+              <li><i class="iconfont icon-test2"></i>学生信息仅用于求职展示</li>
+              <li><i class="iconfont icon-dingdan"></i>投递进度实时可查</li>
+            </ul>
+          </div>
+          <p>本项目为课程作业演示，请勿填写真实敏感信息。</p>
+        </aside>
+
+        <section class="chen_auth_form">
+          <h1 class="chen_auth_title">学生注册</h1>
+          <p class="chen_auth_sub">带 * 为必填项，注册成功后自动登录</p>
+
+          <form id="chen_register_form" class="chen_auth_fields" novalidate>
+            <div class="chen_auth_row">
+              <div class="chen_field">
+                <label for="chen_reg_name">姓名<em>*</em></label>
+                <input class="chen_input" id="chen_reg_name" name="name" type="text" placeholder="请输入真实姓名">
+                <div class="chen_field_error" data-error="name"></div>
+              </div>
+              <div class="chen_field">
+                <label for="chen_reg_student_no">学号</label>
+                <input class="chen_input" id="chen_reg_student_no" name="student_no" type="text" placeholder="如 24001011012">
+                <div class="chen_field_error" data-error="student_no"></div>
+              </div>
+            </div>
+
+            <div class="chen_auth_row">
+              <div class="chen_field">
+                <label for="chen_reg_school">学校<em>*</em></label>
+                <input class="chen_input" id="chen_reg_school" name="school" type="text" placeholder="如 南京信息工程大学">
+                <div class="chen_field_error" data-error="school"></div>
+              </div>
+              <div class="chen_field">
+                <label for="chen_reg_major">专业</label>
+                <input class="chen_input" id="chen_reg_major" name="major" type="text" placeholder="如 软件工程">
+                <div class="chen_field_error" data-error="major"></div>
+              </div>
+            </div>
+
+            <div class="chen_auth_row">
+              <div class="chen_field">
+                <label for="chen_reg_degree">学历</label>
+                <select class="chen_select" id="chen_reg_degree" name="degree">
+                  <option>本科</option><option>硕士</option><option>博士</option><option>专科</option>
+                </select>
+                <div class="chen_field_error" data-error="degree"></div>
+              </div>
+              <div class="chen_field">
+                <label for="chen_reg_year">毕业年份</label>
+                <input class="chen_input" id="chen_reg_year" name="graduation_year" type="number" min="2024" max="2035" value="2027">
+                <div class="chen_field_error" data-error="graduation_year"></div>
+              </div>
+            </div>
+
+            <div class="chen_field">
+              <label for="chen_reg_email">邮箱<em>*</em></label>
+              <input class="chen_input" id="chen_reg_email" name="email" type="email" placeholder="用于登录，请填写常用邮箱" autocomplete="username">
+              <div class="chen_field_error" data-error="email"></div>
+            </div>
+
+            <div class="chen_auth_row">
+              <div class="chen_field">
+                <label for="chen_reg_password">密码<em>*</em></label>
+                <input class="chen_input" id="chen_reg_password" name="password" type="password" placeholder="至少 6 位" autocomplete="new-password">
+                <div class="chen_field_error" data-error="password"></div>
+              </div>
+              <div class="chen_field">
+                <label for="chen_reg_password2">确认密码<em>*</em></label>
+                <input class="chen_input" id="chen_reg_password2" name="password2" type="password" placeholder="再次输入密码" autocomplete="new-password">
+                <div class="chen_field_error" data-error="password2"></div>
+              </div>
+            </div>
+
+            <div class="chen_field">
+              <label for="chen_reg_captcha">图形验证码<em>*</em></label>
+              <div class="chen_captcha_row">
+                <input class="chen_input" id="chen_reg_captcha" name="captcha" type="text" maxlength="4" placeholder="输入右侧 4 位字符">
+                <canvas class="chen_captcha_canvas" id="chen_reg_captcha_canvas" width="118" height="44"></canvas>
+              </div>
+              <div class="chen_field_error" data-error="captcha"></div>
+            </div>
+
+            <div class="chen_auth_actions">
+              <button class="chen_btn chen_btn_primary" type="submit" id="chen_register_submit">注 册</button>
+              <div class="chen_auth_links">
+                <a href="login.html">已有账号？返回登录</a>
+                <a href="admin/login.html">管理端登录 ›</a>
+              </div>
+            </div>
+            <div class="chen_form_msg" id="chen_register_msg"></div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_captcha.js"></script>
+  <script src="js/chen_app.js"></script>
+  <script>
+    (function () {
+      const captcha = ChenCaptcha.create(document.getElementById("chen_reg_captcha_canvas"));
+      const form = document.getElementById("chen_register_form");
+      const msg = document.getElementById("chen_register_msg");
+
+      function setError(name, text) {
+        const el = form.querySelector('[data-error="' + name + '"]');
+        if (el) el.textContent = text || "";
+      }
+
+      function validate() {
+        let pass = true;
+        ["name", "student_no", "school", "major", "degree", "graduation_year", "email", "password", "password2", "captcha"].forEach(function (n) { setError(n, ""); });
+
+        if (!document.getElementById("chen_reg_name").value.trim()) { setError("name", "请输入姓名"); pass = false; }
+        if (!form.school.value.trim()) { setError("school", "请输入学校"); pass = false; }
+        const email = form.email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError("email", "请输入正确的邮箱地址"); pass = false; }
+        if (form.password.value.length < 6) { setError("password", "密码至少 6 位"); pass = false; }
+        if (form.password2.value !== form.password.value) { setError("password2", "两次输入的密码不一致"); pass = false; }
+        const year = Number(form.graduation_year.value);
+        if (!year || year < 2024 || year > 2035) { setError("graduation_year", "请输入 2024-2035 之间的年份"); pass = false; }
+        if (!form.captcha.value.trim()) { setError("captcha", "请输入图形验证码"); pass = false; }
+        else if (!captcha.check(form.captcha.value)) { setError("captcha", "验证码不正确"); pass = false; }
+        return pass;
+      }
+
+      form.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        if (!validate()) {
+          captcha.refresh();
+          form.captcha.value = "";
+          return;
+        }
+        const btn = document.getElementById("chen_register_submit");
+        btn.disabled = true;
+        btn.textContent = "注册中…";
+        msg.className = "chen_form_msg";
+        msg.textContent = "";
+
+        try {
+          const res = await ChenAuth.register({
+            name: document.getElementById("chen_reg_name").value.trim(),
+            student_no: form.student_no.value.trim(),
+            school: form.school.value.trim(),
+            major: form.major.value.trim(),
+            degree: form.degree.value,
+            graduation_year: Number(form.graduation_year.value),
+            email: form.email.value.trim(),
+            password: form.password.value
+          });
+          console.log("chen: 注册接口返回", res);
+          if (res.code !== 0) {
+            msg.textContent = res.message || "注册失败";
+            captcha.refresh();
+            form.captcha.value = "";
+            return;
+          }
+          msg.className = "chen_form_msg is-ok";
+          msg.textContent = "注册成功，正在进入个人中心…";
+          setTimeout(function () { location.href = "resume.html"; }, 600);
+        } catch (err) {
+          console.error("chen: 注册异常", err);
+          msg.textContent = "网络异常，请稍后重试";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "注 册";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

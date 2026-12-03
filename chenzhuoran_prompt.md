@@ -4,3 +4,12 @@
 | --- | --- | --- |
 | 2026-11-30 15:59:11 | 在当前项目根目录创建 AGENTS.md，写入以下规则：项目结构与技术栈（前端 frontend/ 原生 HTML/CSS/JS，css/js/fonts/images 子目录；后台数据库用 supabase，cdn 下载到本地，每表 20 条模拟数据，所有修改在 frontend 目录，使用 supabase mcp）；命名与注释（类名/变量名/函数名/表名以 chen_ 开头，文件头注释块含姓名/学号/时间/大模型）；记录文件（chenzhuoran_prompt.md 追加提示词，chen_database.md 追加 SQL，一律追加不可覆盖）；前端约定（数据与错误输出到控制台，新页面在 index.html 追加超链接，detail 页面除外）。 | DeepSeek-V4-Pro |
 | 2026-11-30 15:59:11 | 请初始化本项目：1、git init + .gitignore（排除 node_modules、.env）+ 首次提交；2、按 AGENTS.md 规则创建前后端目录骨架、安装依赖；3、创建前端首页 index.html，包括姓名、学号、项目名称、项目类别（自选、模仿），所有完成的 html 页面的超链接，有 canvas 背景动画，主体是页面链接导航，页面美观；4、创建 readme.md，在根目录下，包括学号、姓名。 | DeepSeek-V4-Pro |
+| 2026-11-30 16:06:55 | 创建运行后台的bat文件，在根目录下，运行后跳转到前端首页，注意字符集。 | DeepSeek-V4-Pro |
+| 2026-11-30 16:25:02 | 安装mcp：claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?project_ref=azxwijlgacnfdukxzxoq&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"。再安装skill：npx skills add supabase/agent-skills | DeepSeek-V4-Pro |
+| 2026-11-30 16:38:11 | 修复 git 缺失 remote-https 助手的问题（重装修复 Git），并重跑 npx skills add supabase/agent-skills 完成 skill 安装。 | DeepSeek-V4-Pro |
+| 2026-12-01 14:12:36 | 我的网站主题为大学生实习就业网页，模仿实习僧网页，要做电脑端的网页版 | DeepSeek-V4.1-Flash |
+| 2026-12-03 16:40:00 | /spec 参考项目说明.txt、其他说明.txt、高级网页设计I三级项目实验指导书.docx，完成项目的规划，项目是pc端，项目名称 大学生实习就业网页，管理端首页地址加在我的页面中 | DeepSeek-V4.1-Flash |
+| 2026-12-03 16:55:00 | 按已批准的 spec 实施：重建 Supabase 数据表与 RLS，实现统一接口层、登录注册、AI 简历诊断（本地加权算法 + Edge Function 调用硅基流动）、后台三实体 CRUD 与仪表盘、首页轮播/滚动监听等交互，并同步文档 | DeepSeek-V4.1-Flash |
+| 2026-12-03 17:00:00 | 实现后台管理模块：后台登录注册、仪表盘（统计卡片 + 分类柱状图 + 近 7 天投递折线图）、职位/企业/学生三实体列表搜索分页与增删改、职位编辑弹窗 AI 生成岗位描述与技能标签 | DeepSeek-V4.1-Flash |
+| 2026-12-03 17:05:00 | 实现 AI 简历诊断：纯原生 JS 加权可解释匹配算法（技能40/关键词25/经历20/教育15）、AI 诊断页面双栏布局、分数环与维度进度条、大模型分维度建议与追问 | DeepSeek-V4.1-Flash |
+| 2026-12-03 17:35:00 | 验证并修复：补齐 Supabase 表与函数的 anon 授权、统一项目名称、核对后台 CRUD 与 AI 接口、更新项目文档与验收清单 | DeepSeek-V4.1-Flash |
