@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：后台职位管理页。支持关键词搜索、分页、新增、编辑、删除，并提供 AI 岗位描述生成。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>职位管理 - 大学生实习就业网页后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-admin-page="jobs">
+  <div id="chen_admin_root"></div>
+
+  <template id="chen_admin_page_template">
+    <div class="chen_admin_page_head">
+      <div>
+        <h1 class="chen_admin_page_title">职位管理</h1>
+        <p class="chen_admin_page_sub">维护平台在招职位信息，覆盖前台列表与详情的主要字段。</p>
+      </div>
+      <button type="button" class="chen_admin_btn chen_admin_btn_primary" id="chen_job_add">＋ 新增职位</button>
+    </div>
+
+    <div class="chen_admin_card">
+      <div class="chen_admin_toolbar">
+        <div class="chen_admin_search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="chen_job_keyword" type="text" placeholder="搜索职位名称 / 公司 / 分类">
+        </div>
+        <div class="chen_admin_toolbar_actions">
+          <button type="button" class="chen_admin_btn chen_admin_btn_ghost" id="chen_job_search">搜索</button>
+          <button type="button" class="chen_admin_btn chen_admin_btn_text" id="chen_job_reset">重置</button>
+        </div>
+        <div class="chen_admin_toolbar_right">每页 8 条</div>
+      </div>
+      <div id="chen_job_table"></div>
+      <div id="chen_job_pagination"></div>
+    </div>
+  </template>
+
+  <script src="../js/supabase.js"></script>
+  <script src="../js/chen_config.js"></script>
+  <script src="../js/chen_api.js"></script>
+  <script src="../js/chen_auth.js"></script>
+  <script src="js/chen_admin.js"></script>
+  <script src="js/chen_jobs.js"></script>
+</body>
+</html>
+

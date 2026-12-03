@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：后台登录 / 注册页。演示管理员账号：admin@chen.com / Admin123456。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>后台登录 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-admin-page="login" class="chen_admin_login_body">
+
+  <div class="chen_admin_login">
+    <!-- 左侧品牌区 -->
+    <section class="chen_admin_login_brand">
+      <div class="chen_admin_login_logo">
+        <span class="chen_admin_login_logo_mark">实</span>
+        <span>大学生实习就业网页</span>
+      </div>
+
+      <div class="chen_admin_login_hero">
+        <h1>校园招聘<br><em>运营管理后台</em></h1>
+        <p>集中管理职位、企业与学生数据，实时查看平台运营指标，让校园招聘的每一次连接都更高效。</p>
+        <ul class="chen_admin_login_features">
+          <li>职位、企业、学生数据一站式维护</li>
+          <li>统计仪表盘与投递趋势可视化</li>
+          <li>AI 辅助生成岗位描述与技能标签</li>
+        </ul>
+      </div>
+
+      <div class="chen_admin_login_foot">© 2026 陈卓然 · 24001011012 · 课程项目演示</div>
+    </section>
+
+    <!-- 右侧表单区 -->
+    <section class="chen_admin_login_panel">
+      <div class="chen_admin_login_card">
+        <div class="chen_admin_tabs">
+          <button type="button" class="chen_admin_tab is-active" data-chen-tab="login">登录</button>
+          <button type="button" class="chen_admin_tab" data-chen-tab="register">注册</button>
+        </div>
+
+        <div class="chen_admin_demo_tip">
+          <strong>演示管理员账号</strong>
+          <code>admin@chen.com</code>
+          <code>Admin123456</code>
+          <button type="button" id="chen_admin_fill_demo">一键填入</button>
+        </div>
+
+        <!-- 登录 -->
+        <form class="chen_admin_login_form" id="chen_admin_login_form" novalidate>
+          <div class="chen_admin_login_error" id="chen_admin_login_error"></div>
+          <label class="chen_admin_field">
+            <span class="chen_admin_label">邮箱</span>
+            <input id="chen_admin_login_email" type="email" placeholder="请输入管理员邮箱" autocomplete="username">
+          </label>
+          <label class="chen_admin_field">
+            <span class="chen_admin_label">密码</span>
+            <input id="chen_admin_login_password" type="password" placeholder="请输入密码" autocomplete="current-password">
+          </label>
+          <button type="submit" class="chen_admin_btn chen_admin_btn_primary chen_admin_login_submit" id="chen_admin_login_submit">登录后台</button>
+          <div class="chen_admin_login_switch">还没有账号？<button type="button" data-chen-goto="register">立即注册</button></div>
+        </form>
+
+        <!-- 注册 -->
+        <form class="chen_admin_login_form is-hidden" id="chen_admin_register_form" novalidate>
+          <div class="chen_admin_login_error" id="chen_admin_register_error"></div>
+          <div class="chen_admin_form_grid">
+            <label class="chen_admin_field">
+              <span class="chen_admin_label">姓名<i class="chen_admin_req">*</i></span>
+              <input id="chen_admin_reg_name" type="text" placeholder="请输入姓名">
+            </label>
+            <label class="chen_admin_field">
+              <span class="chen_admin_label">学号</span>
+              <input id="chen_admin_reg_student_no" type="text" placeholder="请输入学号">
+            </label>
+            <label class="chen_admin_field chen_admin_field_full">
+              <span class="chen_admin_label">邮箱<i class="chen_admin_req">*</i></span>
+              <input id="chen_admin_reg_email" type="email" placeholder="请输入邮箱" autocomplete="username">
+            </label>
+            <label class="chen_admin_field chen_admin_field_full">
+              <span class="chen_admin_label">密码<i class="chen_admin_req">*</i></span>
+              <input id="chen_admin_reg_password" type="password" placeholder="至少 6 位密码" autocomplete="new-password">
+            </label>
+            <label class="chen_admin_field">
+              <span class="chen_admin_label">学校</span>
+              <input id="chen_admin_reg_school" type="text" placeholder="如：南京信息工程大学">
+            </label>
+            <label class="chen_admin_field">
+              <span class="chen_admin_label">专业</span>
+              <input id="chen_admin_reg_major" type="text" placeholder="如：软件工程">
+            </label>
+            <label class="chen_admin_field">
+              <span class="chen_admin_label">学历</span>
+              <select id="chen_admin_reg_degree">
+                <option value="本科">本科</option>
+                <option value="硕士">硕士</option>
+                <option value="博士">博士</option>
+                <option value="专科">专科</option>
+              </select>
+            </label>
+            <label class="chen_admin_field">
+              <span class="chen_admin_label">毕业年份</span>
+              <input id="chen_admin_reg_year" type="number" min="2020" max="2035" step="1" value="2027">
+            </label>
+          </div>
+          <button type="submit" class="chen_admin_btn chen_admin_btn_primary chen_admin_login_submit" id="chen_admin_register_submit">注册账号</button>
+          <div class="chen_admin_login_switch">已有账号？<button type="button" data-chen-goto="login">返回登录</button></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="../js/supabase.js"></script>
+  <script src="../js/chen_config.js"></script>
+  <script src="../js/chen_api.js"></script>
+  <script src="../js/chen_auth.js"></script>
+  <script src="js/chen_admin.js"></script>
+  <script src="js/chen_login.js"></script>
+</body>
+</html>
+

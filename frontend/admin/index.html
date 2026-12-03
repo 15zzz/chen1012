@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：后台仪表盘。统计卡片与图表数据全部来自 ChenApi.stats(token)。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280">
+  <title>仪表盘 - 大学生实习就业网页后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-admin-page="dashboard">
+  <div id="chen_admin_root"></div>
+
+  <template id="chen_admin_page_template">
+    <div class="chen_admin_page_head">
+      <div>
+        <h1 class="chen_admin_page_title">运营概览</h1>
+        <p class="chen_admin_page_sub">实时掌握职位、企业、学生与投递数据，辅助运营决策。</p>
+      </div>
+      <button type="button" class="chen_admin_btn chen_admin_btn_ghost" id="chen_dashboard_refresh">刷新数据</button>
+    </div>
+
+    <div class="chen_admin_stat_grid">
+      <div class="chen_admin_stat_card">
+        <div class="chen_admin_stat_icon" id="chen_stat_icon_jobs"></div>
+        <div class="chen_admin_stat_info">
+          <div class="chen_admin_stat_label">在招职位</div>
+          <div class="chen_admin_stat_value" id="chen_stat_jobs">0</div>
+        </div>
+      </div>
+      <div class="chen_admin_stat_card is_blue">
+        <div class="chen_admin_stat_icon" id="chen_stat_icon_companies"></div>
+        <div class="chen_admin_stat_info">
+          <div class="chen_admin_stat_label">合作企业</div>
+          <div class="chen_admin_stat_value" id="chen_stat_companies">0</div>
+        </div>
+      </div>
+      <div class="chen_admin_stat_card is_orange">
+        <div class="chen_admin_stat_icon" id="chen_stat_icon_students"></div>
+        <div class="chen_admin_stat_info">
+          <div class="chen_admin_stat_label">注册学生</div>
+          <div class="chen_admin_stat_value" id="chen_stat_students">0</div>
+        </div>
+      </div>
+      <div class="chen_admin_stat_card is_purple">
+        <div class="chen_admin_stat_icon" id="chen_stat_icon_applications"></div>
+        <div class="chen_admin_stat_info">
+          <div class="chen_admin_stat_label">累计投递</div>
+          <div class="chen_admin_stat_value" id="chen_stat_applications">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chen_admin_chart_grid">
+      <section class="chen_admin_chart_card">
+        <div class="chen_admin_chart_head">
+          <h2 class="chen_admin_chart_title">各职位分类数量</h2>
+          <span class="chen_admin_chart_sub">按在招职位分类统计</span>
+        </div>
+        <canvas class="chen_admin_chart_canvas" id="chen_chart_categories"></canvas>
+      </section>
+      <section class="chen_admin_chart_card">
+        <div class="chen_admin_chart_head">
+          <h2 class="chen_admin_chart_title">近 7 天投递趋势</h2>
+          <span class="chen_admin_chart_sub">按投递日期统计</span>
+        </div>
+        <canvas class="chen_admin_chart_canvas" id="chen_chart_trend"></canvas>
+      </section>
+    </div>
+  </template>
+
+  <script src="../js/supabase.js"></script>
+  <script src="../js/chen_config.js"></script>
+  <script src="../js/chen_api.js"></script>
+  <script src="../js/chen_auth.js"></script>
+  <script src="js/chen_admin.js"></script>
+  <script src="js/chen_dashboard.js"></script>
+</body>
+</html>
+

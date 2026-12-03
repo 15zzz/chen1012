@@ -1,0 +1,493 @@
+/*
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：AI 简历诊断页专用样式，复用 style.css 中的容器、按钮、卡片、标签与提示条变量。
+*/
+
+/* ================= 页面布局 ================= */
+.chen_ai_banner_sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_ai_layout {
+  display: flex;
+  gap: 22px;
+  padding: 24px 0 60px;
+  align-items: flex-start;
+}
+
+.chen_ai_col_input {
+  width: 430px;
+  flex-shrink: 0;
+}
+
+.chen_ai_col_result {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_ai_input_card {
+  padding: 22px;
+  margin-bottom: 0;
+}
+
+.chen_ai_field {
+  margin-bottom: 16px;
+}
+
+.chen_ai_label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+  font-weight: 600;
+}
+
+.chen_ai_label span {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_resume {
+  min-height: 330px;
+  max-height: 480px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* JD 预览 */
+.chen_ai_jd {
+  margin-bottom: 18px;
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius-sm);
+  background: #fafbfc;
+  overflow: hidden;
+}
+
+.chen_ai_jd_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: var(--chen-white);
+  border-bottom: 1px solid var(--chen-border-2);
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_jd_head span:first-child {
+  color: var(--chen-text);
+  font-weight: 600;
+}
+
+.chen_ai_jd_body {
+  padding: 14px 16px;
+  max-height: 260px;
+  overflow-y: auto;
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_ai_jd_title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chen-text);
+}
+
+.chen_ai_jd_company {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_jd_tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chen_ai_jd_body h5 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chen-text);
+}
+
+.chen_ai_jd_body ul {
+  padding-left: 0;
+}
+
+.chen_ai_jd_body li {
+  position: relative;
+  padding-left: 14px;
+  line-height: 1.8;
+}
+
+.chen_ai_jd_body li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--chen-primary);
+}
+
+/* ================= 匹配结果 ================= */
+.chen_ai_result_card {
+  padding: 26px 30px;
+  margin-bottom: 16px;
+}
+
+.chen_ai_score_area {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.chen_ai_ring_wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.chen_ai_ring {
+  width: 180px;
+  height: 180px;
+  display: block;
+}
+
+.chen_ai_ring_bg {
+  fill: none;
+  stroke: #eef1f3;
+  stroke-width: 12;
+}
+
+.chen_ai_ring_fill {
+  fill: none;
+  stroke: var(--chen-primary);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease, stroke 0.3s ease;
+}
+
+.chen_ai_score_text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.chen_ai_score_text strong {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--chen-text);
+}
+
+.chen_ai_score_text span {
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_score_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_ai_tier {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--chen-bg);
+  color: var(--chen-text-2);
+}
+
+.chen_ai_tier_perfect {
+  background: var(--chen-primary-light);
+  color: var(--chen-primary-dark);
+}
+
+.chen_ai_tier_strong {
+  background: #e8f6ff;
+  color: #1a7fbf;
+}
+
+.chen_ai_tier_good {
+  background: #fff7e6;
+  color: #b7791f;
+}
+
+.chen_ai_tier_weak {
+  background: var(--chen-orange-light);
+  color: var(--chen-orange);
+}
+
+.chen_ai_tier_no_match {
+  background: #f2f3f5;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_summary {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--chen-text-2);
+}
+
+.chen_ai_edu_note {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_edu_note.is-pass {
+  color: var(--chen-primary-dark);
+}
+
+.chen_ai_edu_note.is-fail {
+  color: var(--chen-orange);
+}
+
+/* 维度进度条 */
+.chen_ai_dims {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--chen-border-2);
+}
+
+.chen_ai_dim_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_ai_dim_head em {
+  font-style: normal;
+  color: var(--chen-text-3);
+  font-size: 12px;
+}
+
+.chen_ai_dim_head strong {
+  color: var(--chen-text);
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+.chen_ai_bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #eef1f3;
+  overflow: hidden;
+}
+
+.chen_ai_bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--chen-primary), #22d3b0);
+  transition: width 0.8s ease;
+}
+
+.chen_ai_bar i.is-mid {
+  background: linear-gradient(90deg, #f0a020, #ffc247);
+}
+
+.chen_ai_bar i.is-low {
+  background: linear-gradient(90deg, #ff7a45, #ffab8c);
+}
+
+/* 技能 / 关键词标签 */
+.chen_ai_tags_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 22px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--chen-border-2);
+}
+
+.chen_ai_tag_block h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chen-text);
+}
+
+.chen_ai_tag_block h4 em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--chen-bg);
+  color: var(--chen-text-3);
+}
+
+.chen_ai_tag_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.chen_ai_tag_empty {
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+/* ================= AI 深度诊断 ================= */
+.chen_ai_ai_card {
+  padding: 24px 30px;
+  margin-bottom: 0;
+}
+
+.chen_ai_ai_head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.chen_ai_ai_head .chen_article_title {
+  margin-bottom: 6px;
+}
+
+.chen_ai_note {
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_md {
+  min-height: 160px;
+  padding: 16px 18px;
+  border: 1px dashed var(--chen-border);
+  border-radius: var(--chen-radius-sm);
+  background: #fafbfc;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--chen-text-2);
+  word-break: break-word;
+}
+
+.chen_ai_md p {
+  margin-bottom: 8px;
+}
+
+.chen_ai_md p:last-child {
+  margin-bottom: 0;
+}
+
+.chen_ai_md h4 {
+  margin: 14px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chen-text);
+}
+
+.chen_ai_md h4:first-child {
+  margin-top: 0;
+}
+
+.chen_ai_md ul,
+.chen_ai_md ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.chen_ai_md ul {
+  list-style: disc;
+}
+
+.chen_ai_md ol {
+  list-style: decimal;
+}
+
+.chen_ai_md li {
+  margin: 3px 0;
+  line-height: 1.8;
+}
+
+.chen_ai_md strong {
+  color: var(--chen-text);
+  font-weight: 600;
+}
+
+.chen_ai_placeholder {
+  color: var(--chen-text-3);
+}
+
+.chen_ai_loading {
+  color: var(--chen-primary-dark);
+}
+
+.chen_ai_ai_error {
+  padding: 4px 0;
+  color: var(--chen-orange);
+}
+
+.chen_ai_ai_error strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--chen-orange);
+}
+
+.chen_ai_qa {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--chen-border);
+}
+
+.chen_ai_q {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--chen-text-3);
+}
+
+.chen_ai_q strong {
+  color: var(--chen-primary-dark);
+}
+
+.chen_ai_follow {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chen_ai_follow .chen_input {
+  flex: 1;
+}
+
+.chen_ai_follow .chen_btn {
+  flex-shrink: 0;
+}
+
+.chen_btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

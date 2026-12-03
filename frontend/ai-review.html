@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+说明：AI 简历诊断页。左侧编辑简历与选择目标岗位，右侧展示可解释的加权匹配结果，
+      下方通过服务端 Edge Function 代理调用大模型获取深度诊断与追问回答。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>AI 简历诊断 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body data-page="ai">
+
+  <section class="chen_page_banner">
+    <div class="chen_container">
+      <div class="chen_breadcrumb"><a href="index.html">首页</a><span>/</span><span>AI 简历诊断</span></div>
+      <h1 class="chen_page_title">AI 简历诊断</h1>
+      <p class="chen_ai_banner_sub">粘贴简历、选择目标岗位，获得可解释的匹配评分与 AI 深度优化建议</p>
+    </div>
+  </section>
+
+  <div class="chen_container chen_ai_layout">
+    <!-- 左侧：简历与岗位输入 -->
+    <aside class="chen_ai_col_input">
+      <div class="chen_card chen_ai_input_card">
+        <h2 class="chen_article_title">简历与目标岗位</h2>
+
+        <div class="chen_ai_field">
+          <label class="chen_ai_label" for="chen_ai_resume">简历文本<span>可直接编辑</span></label>
+          <textarea id="chen_ai_resume" class="chen_textarea chen_ai_resume" placeholder="粘贴你的简历内容，建议包含技能、项目经历、实习经历与教育背景"></textarea>
+        </div>
+
+        <div class="chen_ai_field">
+          <label class="chen_ai_label" for="chen_ai_job">目标岗位</label>
+          <select id="chen_ai_job" class="chen_select"></select>
+        </div>
+
+        <div class="chen_ai_jd">
+          <div class="chen_ai_jd_head"><span>JD 预览</span><span id="chen_ai_jd_meta"></span></div>
+          <div class="chen_ai_jd_body" id="chen_ai_jd_preview"></div>
+        </div>
+
+        <button class="chen_btn chen_btn_primary chen_btn_block chen_btn_lg" id="chen_ai_run">开始诊断</button>
+      </div>
+    </aside>
+
+    <!-- 右侧：算法结果与 AI 区 -->
+    <main class="chen_ai_col_result">
+      <div class="chen_card chen_ai_result_card">
+        <div class="chen_ai_score_area">
+          <div class="chen_ai_ring_wrap">
+            <svg class="chen_ai_ring" viewBox="0 0 180 180" aria-hidden="true">
+              <circle class="chen_ai_ring_bg" cx="90" cy="90" r="78"></circle>
+              <circle class="chen_ai_ring_fill" id="chen_ai_ring_fill" cx="90" cy="90" r="78"
+                      transform="rotate(-90 90 90)" stroke-dasharray="490.09" stroke-dashoffset="490.09"></circle>
+            </svg>
+            <div class="chen_ai_score_text"><strong id="chen_ai_score">0</strong><span>匹配分</span></div>
+          </div>
+          <div class="chen_ai_score_info">
+            <span class="chen_ai_tier" id="chen_ai_tier">待诊断</span>
+            <p class="chen_ai_summary" id="chen_ai_summary">选择岗位并点击“开始诊断”，这里将展示可解释的匹配结果。</p>
+            <p class="chen_ai_edu_note" id="chen_ai_edu_note"></p>
+          </div>
+        </div>
+
+        <div class="chen_ai_dims" id="chen_ai_dims"></div>
+
+        <div class="chen_ai_tags_grid">
+          <div class="chen_ai_tag_block">
+            <h4>命中技能<em id="chen_ai_matched_count">0</em></h4>
+            <div class="chen_ai_tag_list" id="chen_ai_matched_skills"></div>
+          </div>
+          <div class="chen_ai_tag_block">
+            <h4>缺失技能<em id="chen_ai_missing_count">0</em></h4>
+            <div class="chen_ai_tag_list" id="chen_ai_missing_skills"></div>
+          </div>
+          <div class="chen_ai_tag_block">
+            <h4>命中关键词</h4>
+            <div class="chen_ai_tag_list" id="chen_ai_matched_keywords"></div>
+          </div>
+          <div class="chen_ai_tag_block">
+            <h4>缺失关键词</h4>
+            <div class="chen_ai_tag_list" id="chen_ai_missing_keywords"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chen_card chen_ai_ai_card">
+        <div class="chen_ai_ai_head">
+          <div>
+            <h2 class="chen_article_title">AI 深度诊断</h2>
+            <p class="chen_ai_note">AI 由服务端 Edge Function 代理调用，前端不包含密钥。</p>
+          </div>
+          <button class="chen_btn chen_btn_ghost" id="chen_ai_ai_btn">获取 AI 深度诊断</button>
+        </div>
+
+        <div class="chen_ai_md" id="chen_ai_output">
+          <p class="chen_ai_placeholder">点击“获取 AI 深度诊断”，AI 将结合算法结果给出针对该岗位的简历优化建议。</p>
+        </div>
+
+        <div class="chen_ai_follow">
+          <input class="chen_input" id="chen_ai_question" type="text" placeholder="继续追问，例如：我的项目经历怎么写更贴合这个岗位？">
+          <button class="chen_btn chen_btn_primary" id="chen_ai_send">发送</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_app.js"></script>
+  <script src="js/chen_match.js"></script>
+  <script src="js/chen_ai.js"></script>
+</body>
+</html>
+
