@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>个人中心（我的）- 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="resume">
+
+  <section class="chen_page_banner">
+    <div class="chen_container">
+      <div class="chen_breadcrumb"><a href="index.html">首页</a><span>/</span><span>个人中心（我的）</span></div>
+      <h1 class="chen_page_title">个人中心</h1>
+    </div>
+  </section>
+
+  <div class="chen_container chen_resume_layout">
+    <aside class="chen_resume_side">
+      <div class="chen_profile_card">
+        <div class="chen_profile_cover"></div>
+        <div class="chen_profile_body">
+          <div class="chen_profile_avatar" id="chen_profile_avatar">陈</div>
+          <div class="chen_profile_name" id="chen_profile_name">陈卓然</div>
+          <div class="chen_profile_sub" id="chen_profile_sub">软件工程 · 本科</div>
+          <div class="chen_profile_meta">
+            <div><i class="iconfont icon-test2"></i><span id="chen_profile_school">南京信息工程大学</span></div>
+            <div><i class="iconfont icon-test12"></i>求职意向：<span id="chen_profile_expect">前端开发 · 南京</span></div>
+            <div><i class="iconfont icon-baocun"></i>简历完整度：<span style="color:#00b98d;">85%</span></div>
+          </div>
+          <div id="chen_guest_tip" class="chen_guest_tip" style="display:none;margin-top:14px;">
+            当前为游客浏览，<a href="login.html">登录</a>后可保存简历与投递记录。
+          </div>
+          <a class="chen_admin_entry" href="admin/index.html">
+            <span><i class="iconfont icon-jianjie"></i>管理端首页</span>
+            <em style="font-style:normal;font-size:12px;">进入后台 ›</em>
+          </a>
+        </div>
+      </div>
+      <div class="chen_side_card">
+        <div class="chen_side_title">快捷菜单</div>
+        <ul class="chen_menu_list">
+          <li><a href="javascript:;" class="is-active" data-tab="profile"><i class="iconfont icon-iconfonticon5"></i>我的简历</a></li>
+          <li><a href="javascript:;" data-tab="records"><i class="iconfont icon-dingdan"></i>投递记录</a></li>
+          <li><a href="javascript:;" data-tab="favorites"><i class="iconfont icon-shoucang"></i>我的收藏</a></li>
+          <li><a href="ai-review.html"><i class="iconfont icon-jianjie"></i>AI 简历诊断</a></li>
+          <li><a href="admin/index.html" class="chen_menu_admin"><i class="iconfont icon-test3"></i>后台管理</a></li>
+          <li><a href="about.html"><i class="iconfont icon-anquan"></i>关于本站</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="chen_resume_main">
+      <div class="chen_tabs">
+        <div class="chen_tab is-active" data-tab="profile">我的简历</div>
+        <div class="chen_tab" data-tab="records">投递记录</div>
+        <div class="chen_tab" data-tab="favorites">我的收藏</div>
+      </div>
+
+      <div id="chen_tab_profile">
+        <div class="chen_card">
+          <h2 class="chen_article_title" style="margin-bottom:20px;">基本信息</h2>
+          <form id="chen_resume_form" class="chen_form_grid">
+            <div class="chen_form_item"><label>姓名<em>*</em></label><input class="chen_input" name="name" value="陈卓然"></div>
+            <div class="chen_form_item"><label>学号<em>*</em></label><input class="chen_input" name="student_no" value="24001011012"></div>
+            <div class="chen_form_item"><label>学校<em>*</em></label><input class="chen_input" name="school" value="南京信息工程大学"></div>
+            <div class="chen_form_item"><label>专业<em>*</em></label><input class="chen_input" name="major" value="软件工程"></div>
+            <div class="chen_form_item"><label>学历</label>
+              <select class="chen_select" name="degree">
+                <option>本科</option><option>硕士</option><option>博士</option><option>专科</option>
+              </select>
+            </div>
+            <div class="chen_form_item"><label>毕业年份</label><input class="chen_input" name="graduation_year" value="2027"></div>
+            <div class="chen_form_item"><label>联系电话</label><input class="chen_input" name="phone" value="138****0012"></div>
+            <div class="chen_form_item"><label>邮箱</label><input class="chen_input" name="email" value="chenzhuoran@example.com"></div>
+            <div class="chen_form_item"><label>期望城市</label><input class="chen_input" name="expect_city" value="南京"></div>
+            <div class="chen_form_item"><label>期望职位</label><input class="chen_input" name="expect_job" value="前端开发"></div>
+            <div class="chen_form_item is_full"><label>专业技能</label>
+              <textarea class="chen_textarea" name="skills">HTML5 / CSS3 / JavaScript（ES6+）、React、Vue、Git 版本管理，了解 Node.js 与 Supabase。</textarea>
+            </div>
+            <div class="chen_form_item is_full"><label>自我评价</label>
+              <textarea class="chen_textarea" name="intro">热爱前端开发，具有良好的审美与工程习惯，参与过多场校园技术竞赛与开源项目，善于沟通与团队协作，希望能找到一份与前端相关的实习机会持续成长。</textarea>
+            </div>
+          </form>
+          <div class="chen_form_actions">
+            <button class="chen_btn chen_btn_ghost" type="button" id="chen_reset_btn">重置</button>
+            <button class="chen_btn chen_btn_primary" type="button" id="chen_save_btn">保存简历</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="chen_tab_records" style="display:none;">
+        <div class="chen_card">
+          <h2 class="chen_article_title" style="margin-bottom:18px;">投递记录</h2>
+          <table class="chen_table">
+            <thead><tr><th>职位名称</th><th>公司</th><th>投递时间</th><th>状态</th></tr></thead>
+            <tbody id="chen_record_body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="chen_tab_favorites" style="display:none;">
+        <div class="chen_card">
+          <h2 class="chen_article_title" style="margin-bottom:18px;">我的收藏</h2>
+          <div class="chen_fav_list" id="chen_fav_list"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_app.js"></script>
+  <script>
+    document.addEventListener("chen:ready", function (e) {
+      const d = e.detail;
+      const user = ChenAuth.getUser();
+      const logged = !!(user && ChenAuth.getToken() && !ChenAuth.isExpired());
+      const form = document.getElementById("chen_resume_form");
+
+      // 登录用户优先匹配学生信息，否则展示演示学生
+      let me = null;
+      if (logged && user.email) {
+        me = d.students.find(function (s) { return (s.email || "").toLowerCase() === String(user.email).toLowerCase(); });
+      }
+      if (!me) me = d.students.find(function (s) { return s.id === 1; }) || d.students[0];
+      if (!me) return;
+
+      // 侧边资料
+      document.getElementById("chen_profile_avatar").textContent = (me.name || "陈").charAt(0);
+      document.getElementById("chen_profile_name").textContent = me.name;
+      document.getElementById("chen_profile_sub").textContent = (me.major || "-") + " · " + (me.degree || "-");
+      document.getElementById("chen_profile_school").textContent = me.school || "-";
+      document.getElementById("chen_profile_expect").textContent = (me.expect_job || "-") + " · " + (me.expect_city || "-");
+      if (!logged) document.getElementById("chen_guest_tip").style.display = "";
+
+      // 表单回填（优先读取本地草稿）
+      let draft = null;
+      try { draft = JSON.parse(localStorage.getItem("chen_resume_draft") || "null"); } catch (err) { draft = null; }
+      const source = draft || me;
+      Object.keys(source).forEach(function (k) {
+        if (form.elements[k] && source[k] != null) form.elements[k].value = source[k];
+      });
+
+      // 投递记录
+      const statusClass = { "已投递": "chen_status_pending", "已查看": "chen_status_pending", "邀面试": "chen_status_pass", "不合适": "chen_status_reject" };
+      const mine = d.applications.filter(function (a) { return a.student_id === me.id; });
+      document.getElementById("chen_record_body").innerHTML = mine.map(function (a) {
+        const job = d.jobs.find(function (j) { return j.id === a.job_id; }) || {};
+        return "<tr><td><a href=\"jobs-detail.html?id=" + a.job_id + "\" style=\"color:#00b98d;\">" +
+          ChenApp.esc(job.title || "-") + "</a></td><td>" + ChenApp.esc(job.company_name || "-") +
+          "</td><td>" + ChenApp.esc(a.apply_time) + "</td><td><span class=\"chen_status " +
+          (statusClass[a.status] || "chen_status_pending") + "\">" + ChenApp.esc(a.status) + "</span></td></tr>";
+      }).join("") || '<tr><td colspan="4" style="text-align:center;color:#9599a2;">暂无投递记录</td></tr>';
+
+      // 收藏（localStorage）
+      const FAV_KEY = "chen_favorites";
+      function readFav() {
+        try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]").map(Number); } catch (err) { return []; }
+      }
+      function renderFav() {
+        const ids = readFav();
+        const wrap = document.getElementById("chen_fav_list");
+        const jobs = ids.map(function (id) { return d.jobs.find(function (j) { return Number(j.id) === id; }); }).filter(Boolean);
+        if (!jobs.length) {
+          wrap.innerHTML = '<div class="chen_empty" style="padding:28px 0;text-align:center;color:#9599a2;"><i class="iconfont icon-shoucang"></i> 还没有收藏职位，去 <a href="jobs.html" style="color:#00b98d;">职位列表</a> 看看吧</div>';
+          return;
+        }
+        wrap.innerHTML = jobs.map(function (j) {
+          return '<div class="chen_fav_item"><div><a href="jobs-detail.html?id=' + j.id + '"><strong>' + ChenApp.esc(j.title) + '</strong></a>' +
+            '<div><span>' + ChenApp.esc(j.company_name) + ' · ' + ChenApp.esc(j.city) + ' · ' + ChenApp.esc(ChenApp.formatSalary(j)) + '</span></div></div>' +
+            '<button class="chen_fav_remove" type="button" data-id="' + j.id + '">取消收藏</button></div>';
+        }).join("");
+      }
+      renderFav();
+      document.getElementById("chen_fav_list").addEventListener("click", function (ev) {
+        const btn = ev.target.closest(".chen_fav_remove");
+        if (!btn) return;
+        const ids = readFav().filter(function (id) { return id !== Number(btn.dataset.id); });
+        localStorage.setItem(FAV_KEY, JSON.stringify(ids));
+        renderFav();
+        ChenApp.toast("已取消收藏");
+      });
+
+      // 页签切换
+      const panels = { profile: "chen_tab_profile", records: "chen_tab_records", favorites: "chen_tab_favorites" };
+      function switchTab(tab) {
+        document.querySelectorAll(".chen_tab").forEach(function (el) {
+          el.classList.toggle("is-active", el.dataset.tab === tab);
+        });
+        document.querySelectorAll(".chen_menu_list a[data-tab]").forEach(function (el) {
+          el.classList.toggle("is-active", el.dataset.tab === tab);
+        });
+        Object.keys(panels).forEach(function (k) {
+          document.getElementById(panels[k]).style.display = k === tab ? "" : "none";
+        });
+      }
+      document.querySelectorAll("[data-tab]").forEach(function (el) {
+        el.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          switchTab(el.dataset.tab);
+        });
+      });
+
+      // 保存 / 重置
+      document.getElementById("chen_save_btn").addEventListener("click", function () {
+        const data = {};
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (el.name) data[el.name] = el.value;
+        });
+        localStorage.setItem("chen_resume_draft", JSON.stringify(data));
+        console.log("chen: 简历草稿已保存到本地", data);
+        ChenApp.toast("简历保存成功");
+      });
+      document.getElementById("chen_reset_btn").addEventListener("click", function () {
+        localStorage.removeItem("chen_resume_draft");
+        Object.keys(me).forEach(function (k) {
+          if (form.elements[k] && me[k] != null) form.elements[k].value = me[k];
+        });
+        ChenApp.toast("已恢复为初始内容");
+      });
+
+      console.log("chen: 个人中心渲染完成，投递记录 " + mine.length + " 条，收藏 " + readFav().length + " 条");
+    });
+  </script>
+</body>
+</html>

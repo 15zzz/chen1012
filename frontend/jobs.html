@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>实习职位 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="jobs">
+
+  <section class="chen_page_banner">
+    <div class="chen_container">
+      <div class="chen_breadcrumb"><a href="index.html">首页</a><span>/</span><span>实习职位</span></div>
+      <h1 class="chen_page_title">实习职位</h1>
+    </div>
+  </section>
+
+  <div class="chen_container chen_layout">
+    <aside class="chen_sidebar">
+      <div class="chen_side_card">
+        <div class="chen_side_title"><i class="iconfont icon-jiju" style="color:#00b98d"></i>热门企业</div>
+        <ul class="chen_side_list" id="chen_side_companies"></ul>
+      </div>
+      <div class="chen_side_card">
+        <div class="chen_side_title"><i class="iconfont icon-test2" style="color:#00b98d"></i>热门分类</div>
+        <ul class="chen_side_list" id="chen_side_categories"></ul>
+      </div>
+    </aside>
+
+    <main class="chen_main">
+      <div class="chen_filter_panel" id="chen_filters"></div>
+      <div class="chen_list_toolbar">
+        <span class="chen_count">共 <strong id="chen_job_count">0</strong> 个职位</span>
+        <div class="chen_sort_tabs" id="chen_sort_tabs">
+          <span data-sort="default" class="is-active">综合排序</span>
+          <span data-sort="newest">最新发布</span>
+          <span data-sort="salary">薪资最高</span>
+        </div>
+      </div>
+      <div class="chen_job_list" id="chen_job_list"></div>
+      <div class="chen_pagination" id="chen_pagination"></div>
+    </main>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_app.js"></script>
+  <script>
+    document.addEventListener("chen:ready", function (e) {
+      const d = e.detail;
+      const state = {
+        keyword: ChenApp.qs("keyword") || "",
+        city: ChenApp.qs("city") || "",
+        category: ChenApp.qs("category") || "",
+        job_type: "",
+        degree: "",
+        sort: "default",
+        page: 1,
+        pageSize: 8
+      };
+
+      const cities = Array.from(new Set(d.jobs.map(function (j) { return j.city; })));
+      const filterRows = [
+        { key: "city", label: "城市", opts: ["全部"].concat(cities) },
+        { key: "category", label: "职位分类", opts: ["全部"].concat(d.categories.map(function (c) { return c.name; })) },
+        { key: "job_type", label: "职位类型", opts: ["全部", "实习", "校招"] },
+        { key: "degree", label: "学历要求", opts: ["全部", "本科及以上", "硕士及以上"] }
+      ];
+
+      function renderFilters() {
+        document.getElementById("chen_filters").innerHTML = filterRows.map(function (row) {
+          const opts = row.opts.map(function (opt) {
+            const isAll = opt === "全部";
+            const active = isAll ? !state[row.key] : state[row.key] === opt;
+            return '<span class="chen_filter_opt' + (active ? " is-active" : "") +
+              '" data-key="' + row.key + '" data-value="' + ChenApp.esc(opt) + '">' + ChenApp.esc(opt) + "</span>";
+          }).join("");
+          return '<div class="chen_filter_row"><span class="chen_filter_label">' + row.label +
+            '</span><div class="chen_filter_opts">' + opts + "</div></div>";
+        }).join("");
+      }
+
+      function filteredJobs() {
+        let list = d.jobs.filter(function (j) {
+          if (state.city && j.city !== state.city) return false;
+          if (state.category && j.category !== state.category) return false;
+          if (state.job_type && j.job_type !== state.job_type) return false;
+          if (state.degree && j.degree !== state.degree) return false;
+          if (state.keyword) {
+            const kw = state.keyword.toLowerCase();
+            const hay = (j.title + j.company_name + j.category + (j.tags || []).join("")).toLowerCase();
+            if (hay.indexOf(kw) === -1) return false;
+          }
+          return true;
+        });
+        if (state.sort === "newest") {
+          list = list.slice().sort(function (a, b) { return a.publish_time < b.publish_time ? 1 : -1; });
+        } else if (state.sort === "salary") {
+          list = list.slice().sort(function (a, b) { return b.salary_max - a.salary_max; });
+        }
+        return list;
+      }
+
+      function renderList() {
+        const list = filteredJobs();
+        document.getElementById("chen_job_count").textContent = list.length;
+
+        const totalPage = Math.max(1, Math.ceil(list.length / state.pageSize));
+        if (state.page > totalPage) state.page = totalPage;
+        const start = (state.page - 1) * state.pageSize;
+        const pageList = list.slice(start, start + state.pageSize);
+
+        const wrap = document.getElementById("chen_job_list");
+        if (!pageList.length) {
+          wrap.innerHTML = '<div class="chen_empty" style="flex:1"><i class="iconfont icon-sousuo"></i>没有找到符合条件的职位，换个筛选条件试试吧</div>';
+        } else {
+          wrap.innerHTML = pageList.map(function (j) {
+            return ChenApp.jobCard(j, ChenApp.findCompany(j.company_id));
+          }).join("");
+        }
+
+        // 分页
+        const pg = document.getElementById("chen_pagination");
+        let html = '<button class="chen_page_btn" data-page="' + (state.page - 1) + '"' + (state.page === 1 ? " disabled" : "") + ">上一页</button>";
+        for (let i = 1; i <= totalPage; i++) {
+          html += '<button class="chen_page_btn' + (i === state.page ? " is-active" : "") + '" data-page="' + i + '">' + i + "</button>";
+        }
+        html += '<button class="chen_page_btn" data-page="' + (state.page + 1) + '"' + (state.page === totalPage ? " disabled" : "") + ">下一页</button>";
+        pg.innerHTML = html;
+
+        console.log("chen: 职位列表渲染完成，共 " + list.length + " 条，第 " + state.page + " 页");
+      }
+
+      function renderSide() {
+        document.getElementById("chen_side_companies").innerHTML = d.companies.slice(0, 8).map(function (c) {
+          return '<li><a href="companies-detail.html?id=' + c.id + '">' + ChenApp.esc(c.name) +
+            '</a><span class="chen_num">' + c.jobs_count + " 个职位</span></li>";
+        }).join("");
+        document.getElementById("chen_side_categories").innerHTML = d.categories.slice(0, 8).map(function (c) {
+          return '<li><a href="javascript:;" data-cate="' + ChenApp.esc(c.name) + '">' + ChenApp.esc(c.name) +
+            '</a><span class="chen_num">›</span></li>';
+        }).join("");
+      }
+
+      // 事件绑定
+      document.getElementById("chen_filters").addEventListener("click", function (ev) {
+        const opt = ev.target.closest(".chen_filter_opt");
+        if (!opt) return;
+        const key = opt.dataset.key;
+        const val = opt.dataset.value;
+        state[key] = val === "全部" ? "" : val;
+        state.page = 1;
+        renderFilters();
+        renderList();
+      });
+
+      document.getElementById("chen_pagination").addEventListener("click", function (ev) {
+        const btn = ev.target.closest(".chen_page_btn");
+        if (!btn || btn.disabled) return;
+        state.page = Number(btn.dataset.page);
+        renderList();
+        window.scrollTo({ top: 200, behavior: "smooth" });
+      });
+
+      document.getElementById("chen_sort_tabs").addEventListener("click", function (ev) {
+        const tab = ev.target.closest("span[data-sort]");
+        if (!tab) return;
+        state.sort = tab.dataset.sort;
+        state.page = 1;
+        Array.prototype.forEach.call(this.children, function (el) { el.classList.remove("is-active"); });
+        tab.classList.add("is-active");
+        renderList();
+      });
+
+      document.getElementById("chen_side_categories").addEventListener("click", function (ev) {
+        const a = ev.target.closest("a[data-cate]");
+        if (!a) return;
+        state.category = a.dataset.cate;
+        state.page = 1;
+        renderFilters();
+        renderList();
+      });
+
+      renderFilters();
+      renderSide();
+      renderList();
+    });
+  </script>
+</body>
+</html>

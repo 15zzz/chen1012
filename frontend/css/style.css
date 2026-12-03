@@ -1,7 +1,29 @@
 /*
 姓名：陈卓然 | 学号：24001011012 |
-时间：2026-11-30 | 大模型：DeepSeek-V4-Pro
+时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
 */
+
+/* ================= 设计变量 ================= */
+:root {
+  --chen-primary: #00b98d;
+  --chen-primary-dark: #009d77;
+  --chen-primary-light: #e6f8f3;
+  --chen-orange: #ff7a45;
+  --chen-orange-light: #fff2ec;
+  --chen-blue: #3b82f6;
+  --chen-text: #1f2329;
+  --chen-text-2: #646a73;
+  --chen-text-3: #9599a2;
+  --chen-border: #e8eaed;
+  --chen-border-2: #f0f1f3;
+  --chen-bg: #f5f6f7;
+  --chen-white: #ffffff;
+  --chen-radius: 12px;
+  --chen-radius-sm: 8px;
+  --chen-shadow: 0 2px 12px rgba(31, 35, 41, 0.06);
+  --chen-shadow-lg: 0 8px 32px rgba(31, 35, 41, 0.1);
+  --chen-max: 1200px;
+}
 
 * {
   margin: 0;
@@ -9,140 +31,1958 @@
   box-sizing: border-box;
 }
 
-:root {
-  --chen-bg: #0b1020;
-  --chen-accent: #22d3ee;
-  --chen-accent-2: #a78bfa;
-  --chen-text: #e5e7eb;
-  --chen-muted: #9ca3af;
-  --chen-glass: rgba(255, 255, 255, 0.06);
-  --chen-border: rgba(255, 255, 255, 0.12);
-}
-
-html,
-body {
-  height: 100%;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: var(--chen-bg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--chen-text);
-  overflow-x: hidden;
+  background: var(--chen-bg);
+  min-width: 1240px;
 }
 
-#chen_bg_canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
 }
 
 .chen_container {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
+  width: var(--chen-max);
+  margin: 0 auto;
+}
+
+/* ================= 顶部导航 ================= */
+.chen_header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--chen-white);
+  border-bottom: 1px solid var(--chen-border);
+}
+
+.chen_header_inner {
+  width: var(--chen-max);
+  margin: 0 auto;
+  height: 64px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.chen_logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--chen-primary);
+  flex-shrink: 0;
+}
+
+.chen_logo_mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--chen-primary), #22d3b0);
+  color: #fff;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
-  padding: 3rem 1.5rem;
-}
-
-.chen_header {
-  text-align: center;
-}
-
-.chen_title {
-  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  background: linear-gradient(120deg, var(--chen-accent), var(--chen-accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
-.chen_subtitle {
-  margin-top: 0.75rem;
-  color: var(--chen-muted);
-  font-size: 1rem;
-  letter-spacing: 0.05em;
-}
-
-.chen_badges {
-  margin-top: 1.25rem;
+.chen_nav_links {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 28px;
+  font-size: 15px;
+  color: var(--chen-text-2);
 }
 
-.chen_badge {
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--chen-border);
-  background: var(--chen-glass);
-  border-radius: 999px;
-  font-size: 0.875rem;
-  color: var(--chen-text);
-  backdrop-filter: blur(8px);
+.chen_nav_links a {
+  position: relative;
+  padding: 20px 0;
+  transition: color 0.2s;
 }
 
-.chen_nav_section {
-  width: 100%;
-  max-width: 760px;
-  background: var(--chen-glass);
-  border: 1px solid var(--chen-border);
-  border-radius: 20px;
-  padding: 2rem;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+.chen_nav_links a:hover {
+  color: var(--chen-primary);
 }
 
-.chen_nav_title {
-  font-size: 1.25rem;
-  margin-bottom: 1.25rem;
-  color: var(--chen-text);
-}
-
-.chen_nav {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 1rem;
-}
-
-.chen_nav_card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.25rem;
-  border: 1px solid var(--chen-border);
-  border-radius: 14px;
-  text-decoration: none;
-  color: var(--chen-text);
-  background: rgba(255, 255, 255, 0.03);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.chen_nav_card:hover {
-  transform: translateY(-4px);
-  border-color: var(--chen-accent);
-  background: rgba(34, 211, 238, 0.08);
-}
-
-.chen_nav_name {
-  font-size: 1.1rem;
+.chen_nav_links a.is-active {
+  color: var(--chen-primary);
   font-weight: 600;
 }
 
-.chen_nav_desc {
-  font-size: 0.85rem;
-  color: var(--chen-muted);
+.chen_nav_links a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--chen-primary);
 }
 
+.chen_header_right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ================= 按钮 ================= */
+.chen_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--chen-radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+}
+
+.chen_btn_primary {
+  background: var(--chen-primary);
+  color: #fff;
+}
+
+.chen_btn_primary:hover {
+  background: var(--chen-primary-dark);
+}
+
+.chen_btn_ghost {
+  border-color: var(--chen-border);
+  color: var(--chen-text-2);
+  background: var(--chen-white);
+}
+
+.chen_btn_ghost:hover {
+  border-color: var(--chen-primary);
+  color: var(--chen-primary);
+}
+
+.chen_btn_text {
+  color: var(--chen-text-2);
+  padding: 0 10px;
+}
+
+.chen_btn_text:hover {
+  color: var(--chen-primary);
+}
+
+.chen_btn_lg {
+  height: 46px;
+  padding: 0 30px;
+  font-size: 15px;
+}
+
+.chen_btn_block {
+  width: 100%;
+}
+
+/* ================= 首页 Hero ================= */
+.chen_hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #eafaf5 0%, #f2fbf8 45%, #eef5ff 100%);
+  padding: 72px 0 56px;
+}
+
+#chen_bg_canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.chen_hero::after {
+  content: "";
+  position: absolute;
+  right: -140px;
+  top: -160px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 185, 141, 0.16), transparent 70%);
+}
+
+.chen_hero_inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.chen_hero_title {
+  font-size: 42px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chen_hero_title em {
+  font-style: normal;
+  color: var(--chen-primary);
+}
+
+.chen_hero_sub {
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--chen-text-2);
+}
+
+.chen_search_bar {
+  width: 760px;
+  margin: 34px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--chen-white);
+  border-radius: 14px;
+  box-shadow: var(--chen-shadow-lg);
+  padding: 8px;
+}
+
+.chen_search_field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 46px;
+}
+
+.chen_search_field + .chen_search_field {
+  border-left: 1px solid var(--chen-border);
+}
+
+.chen_search_field i {
+  color: var(--chen-text-3);
+  font-size: 18px;
+}
+
+.chen_search_field input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--chen-text);
+}
+
+.chen_search_field input::placeholder {
+  color: var(--chen-text-3);
+}
+
+.chen_search_bar .chen_btn {
+  height: 46px;
+  padding: 0 34px;
+  font-size: 16px;
+}
+
+.chen_hero_tags {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_hero_tags span {
+  color: var(--chen-text-3);
+}
+
+.chen_hero_tags a {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--chen-border);
+  transition: all 0.2s;
+}
+
+.chen_hero_tags a:hover {
+  color: var(--chen-primary);
+  border-color: var(--chen-primary);
+}
+
+.chen_hero_stats {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+  gap: 64px;
+}
+
+.chen_stat_item {
+  text-align: center;
+}
+
+.chen_stat_num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--chen-primary);
+}
+
+.chen_stat_label {
+  font-size: 13px;
+  color: var(--chen-text-3);
+}
+
+/* ================= 区块通用 ================= */
+.chen_section {
+  padding: 48px 0 8px;
+}
+
+.chen_section_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.chen_section_title {
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chen_section_title::before {
+  content: "";
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--chen-primary);
+}
+
+.chen_section_desc {
+  margin-left: 14px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--chen-text-3);
+}
+
+.chen_link_more {
+  font-size: 14px;
+  color: var(--chen-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chen_link_more:hover {
+  color: var(--chen-primary);
+}
+
+/* ================= 职位卡片 ================= */
+.chen_job_list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chen_job_card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  transition: all 0.22s;
+}
+
+.chen_job_card:hover {
+  border-color: var(--chen-primary);
+  box-shadow: var(--chen-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.chen_job_main {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_job_top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chen_job_title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--chen-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chen_job_card:hover .chen_job_title {
+  color: var(--chen-primary);
+}
+
+.chen_job_salary {
+  margin-left: auto;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--chen-orange);
+  white-space: nowrap;
+}
+
+.chen_job_meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_job_meta i {
+  font-size: 13px;
+  color: var(--chen-text-3);
+  margin-right: 3px;
+}
+
+.chen_job_company {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_company_logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--chen-primary-light);
+  color: var(--chen-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.chen_job_badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.chen_tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  background: var(--chen-bg);
+  color: var(--chen-text-2);
+}
+
+.chen_tag_green {
+  background: var(--chen-primary-light);
+  color: var(--chen-primary-dark);
+}
+
+.chen_tag_orange {
+  background: var(--chen-orange-light);
+  color: var(--chen-orange);
+}
+
+.chen_tag_blue {
+  background: #eef4ff;
+  color: var(--chen-blue);
+}
+
+.chen_job_side {
+  width: 130px;
+  flex-shrink: 0;
+  text-align: right;
+  border-left: 1px dashed var(--chen-border);
+  padding-left: 20px;
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+/* ================= 公司卡片 ================= */
+.chen_company_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.chen_company_card {
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  padding: 22px;
+  transition: all 0.22s;
+}
+
+.chen_company_card:hover {
+  border-color: var(--chen-primary);
+  box-shadow: var(--chen-shadow-lg);
+  transform: translateY(-3px);
+}
+
+.chen_company_card_head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chen_company_card_logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.chen_company_card_name {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chen_company_card_sub {
+  font-size: 12px;
+  color: var(--chen-text-3);
+  margin-top: 2px;
+}
+
+.chen_company_card_tags {
+  margin-top: 14px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chen_company_card_jobs {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--chen-border-2);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_company_card_jobs strong {
+  color: var(--chen-primary);
+  font-size: 14px;
+}
+
+/* ================= 分类快捷入口 ================= */
+.chen_cate_grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 10px;
+}
+
+.chen_cate_item {
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius-sm);
+  padding: 16px 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--chen-text-2);
+  transition: all 0.2s;
+}
+
+.chen_cate_item i {
+  display: block;
+  font-size: 22px;
+  color: var(--chen-primary);
+  margin-bottom: 6px;
+}
+
+.chen_cate_item:hover {
+  border-color: var(--chen-primary);
+  color: var(--chen-primary);
+  background: var(--chen-primary-light);
+}
+
+/* ================= 列表页布局 ================= */
+.chen_page_banner {
+  background: linear-gradient(120deg, #eafaf5, #eef5ff);
+  padding: 30px 0;
+  border-bottom: 1px solid var(--chen-border);
+}
+
+.chen_breadcrumb {
+  font-size: 13px;
+  color: var(--chen-text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chen_breadcrumb a:hover {
+  color: var(--chen-primary);
+}
+
+.chen_page_title {
+  margin-top: 12px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.chen_layout {
+  display: flex;
+  gap: 22px;
+  padding: 24px 0 60px;
+  align-items: flex-start;
+}
+
+.chen_sidebar {
+  width: 238px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 88px;
+}
+
+.chen_main {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_filter_panel {
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  padding: 8px 18px 18px;
+  margin-bottom: 16px;
+}
+
+.chen_filter_row {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--chen-border-2);
+  font-size: 13px;
+}
+
+.chen_filter_row:last-child {
+  border-bottom: none;
+}
+
+.chen_filter_label {
+  width: 74px;
+  flex-shrink: 0;
+  color: var(--chen-text-3);
+  padding-top: 3px;
+}
+
+.chen_filter_opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.chen_filter_opt {
+  padding: 3px 12px;
+  border-radius: 4px;
+  color: var(--chen-text-2);
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+
+.chen_filter_opt:hover {
+  color: var(--chen-primary);
+}
+
+.chen_filter_opt.is-active {
+  color: var(--chen-primary);
+  background: var(--chen-primary-light);
+  font-weight: 600;
+}
+
+.chen_list_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  padding: 12px 20px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_list_toolbar .chen_count strong {
+  color: var(--chen-primary);
+  font-size: 15px;
+}
+
+.chen_sort_tabs {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.chen_sort_tabs span {
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.chen_sort_tabs span:hover,
+.chen_sort_tabs span.is-active {
+  color: var(--chen-primary);
+}
+
+.chen_empty {
+  background: var(--chen-white);
+  border: 1px dashed var(--chen-border);
+  border-radius: var(--chen-radius);
+  padding: 70px 0;
+  text-align: center;
+  color: var(--chen-text-3);
+}
+
+.chen_empty i {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+  color: #d5d8dd;
+}
+
+/* ================= 侧栏区块 ================= */
+.chen_side_card {
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.chen_side_title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chen_side_list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--chen-text-2);
+  border-bottom: 1px dashed var(--chen-border-2);
+}
+
+.chen_side_list li:last-child {
+  border-bottom: none;
+}
+
+.chen_side_list li a:hover {
+  color: var(--chen-primary);
+}
+
+.chen_side_list .chen_num {
+  color: var(--chen-text-3);
+  font-size: 12px;
+}
+
+/* ================= 分页 ================= */
+.chen_pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.chen_page_btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--chen-border);
+  border-radius: 6px;
+  background: var(--chen-white);
+  font-size: 13px;
+  color: var(--chen-text-2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chen_page_btn:hover:not(:disabled) {
+  color: var(--chen-primary);
+  border-color: var(--chen-primary);
+}
+
+.chen_page_btn.is-active {
+  background: var(--chen-primary);
+  border-color: var(--chen-primary);
+  color: #fff;
+}
+
+.chen_page_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ================= 详情页 ================= */
+.chen_detail_layout {
+  display: flex;
+  gap: 22px;
+  padding: 24px 0 60px;
+  align-items: flex-start;
+}
+
+.chen_detail_main {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_detail_aside {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 88px;
+}
+
+.chen_card {
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  padding: 26px 30px;
+  margin-bottom: 16px;
+}
+
+.chen_detail_head {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.chen_detail_title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.chen_detail_salary {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--chen-orange);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.chen_detail_meta {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_detail_info_grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--chen-border-2);
+}
+
+.chen_info_item {
+  font-size: 13px;
+  color: var(--chen-text-3);
+}
+
+.chen_info_item strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--chen-text);
+  font-weight: 600;
+}
+
+.chen_article_title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--chen-primary);
+  line-height: 1.2;
+}
+
+.chen_article p {
+  font-size: 14px;
+  color: var(--chen-text-2);
+  line-height: 1.9;
+  margin-bottom: 10px;
+}
+
+.chen_article ul {
+  padding-left: 4px;
+}
+
+.chen_article ul li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--chen-text-2);
+  line-height: 1.9;
+}
+
+.chen_article ul li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--chen-primary);
+}
+
+.chen_apply_bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.chen_company_aside_head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--chen-border-2);
+}
+
+.chen_company_aside_logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.chen_info_rows li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--chen-border-2);
+}
+
+.chen_info_rows li span:first-child {
+  color: var(--chen-text-3);
+}
+
+.chen_similar_list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--chen-border-2);
+}
+
+.chen_similar_list li:last-child {
+  border-bottom: none;
+}
+
+.chen_similar_title {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chen_similar_title em {
+  font-style: normal;
+  color: var(--chen-orange);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.chen_similar_meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+/* ================= 简历页 ================= */
+.chen_resume_layout {
+  display: flex;
+  gap: 22px;
+  padding: 24px 0 60px;
+  align-items: flex-start;
+}
+
+.chen_resume_side {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.chen_profile_card {
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.chen_profile_cover {
+  height: 76px;
+  background: linear-gradient(120deg, var(--chen-primary), #22d3b0);
+}
+
+.chen_profile_body {
+  padding: 0 20px 20px;
+  text-align: center;
+  margin-top: -34px;
+}
+
+.chen_profile_avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--chen-primary-light);
+  color: var(--chen-primary);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+}
+
+.chen_profile_name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.chen_profile_sub {
+  font-size: 13px;
+  color: var(--chen-text-3);
+  margin-top: 2px;
+}
+
+.chen_profile_meta {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--chen-border-2);
+  font-size: 13px;
+  color: var(--chen-text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.chen_profile_meta i {
+  color: var(--chen-text-3);
+  margin-right: 6px;
+}
+
+.chen_menu_list li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--chen-radius-sm);
+  color: var(--chen-text-2);
+  font-size: 14px;
+  transition: all 0.15s;
+}
+
+.chen_menu_list li a:hover,
+.chen_menu_list li a.is-active {
+  background: var(--chen-primary-light);
+  color: var(--chen-primary);
+  font-weight: 600;
+}
+
+.chen_menu_list i {
+  font-size: 16px;
+}
+
+.chen_resume_main {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--chen-border);
+  margin-bottom: 20px;
+}
+
+.chen_tab {
+  padding: 12px 18px;
+  font-size: 15px;
+  color: var(--chen-text-2);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s;
+}
+
+.chen_tab:hover {
+  color: var(--chen-primary);
+}
+
+.chen_tab.is-active {
+  color: var(--chen-primary);
+  font-weight: 600;
+}
+
+.chen_tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--chen-primary);
+}
+
+.chen_form_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 24px;
+}
+
+.chen_form_item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chen_form_item.is_full {
+  grid-column: 1 / -1;
+}
+
+.chen_form_item label {
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_form_item label em {
+  color: var(--chen-orange);
+  font-style: normal;
+  margin-left: 3px;
+}
+
+.chen_input,
+.chen_textarea,
+.chen_select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius-sm);
+  background: var(--chen-white);
+  font-size: 14px;
+  color: var(--chen-text);
+  transition: border-color 0.15s;
+}
+
+.chen_input:focus,
+.chen_textarea:focus,
+.chen_select:focus {
+  border-color: var(--chen-primary);
+}
+
+.chen_textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.chen_form_actions {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--chen-border-2);
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* 投递记录表格 */
+.chen_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.chen_table th {
+  text-align: left;
+  padding: 12px 14px;
+  background: #fafbfc;
+  color: var(--chen-text-3);
+  font-weight: 500;
+  border-bottom: 1px solid var(--chen-border);
+}
+
+.chen_table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--chen-border-2);
+  color: var(--chen-text-2);
+}
+
+.chen_table tr:hover td {
+  background: #fafefd;
+}
+
+.chen_status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.chen_status_pending {
+  background: #fff7e6;
+  color: #d48806;
+}
+
+.chen_status_pass {
+  background: var(--chen-primary-light);
+  color: var(--chen-primary-dark);
+}
+
+.chen_status_reject {
+  background: #f5f6f7;
+  color: var(--chen-text-3);
+}
+
+/* ================= 关于页 ================= */
+.chen_about_hero {
+  background: linear-gradient(140deg, #eafaf5, #eef5ff);
+  padding: 56px 0;
+  text-align: center;
+}
+
+.chen_about_hero h1 {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.chen_about_hero p {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--chen-text-2);
+}
+
+.chen_about_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.chen_about_card {
+  background: var(--chen-white);
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius);
+  padding: 26px;
+}
+
+.chen_about_card i {
+  font-size: 28px;
+  color: var(--chen-primary);
+}
+
+.chen_about_card h3 {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.chen_about_card p {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--chen-text-2);
+  line-height: 1.8;
+}
+
+.chen_info_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.chen_info_table th,
+.chen_info_table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--chen-border-2);
+  text-align: left;
+}
+
+.chen_info_table th {
+  width: 180px;
+  color: var(--chen-text-3);
+  font-weight: 500;
+  background: #fafbfc;
+}
+
+/* ================= 页脚 ================= */
 .chen_footer {
-  color: var(--chen-muted);
-  font-size: 0.8rem;
+  background: #26292e;
+  color: #a9adb5;
+  padding: 40px 0 24px;
+  margin-top: 56px;
+}
+
+.chen_footer_top {
+  display: flex;
+  gap: 60px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chen_footer_brand {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.chen_footer_brand .chen_logo {
+  color: #fff;
+}
+
+.chen_footer_brand p {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8d9199;
+}
+
+.chen_footer_cols {
+  display: flex;
+  gap: 70px;
+}
+
+.chen_footer_col h4 {
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.chen_footer_col a {
+  display: block;
+  font-size: 13px;
+  line-height: 2;
+  color: #8d9199;
+  transition: color 0.15s;
+}
+
+.chen_footer_col a:hover {
+  color: var(--chen-primary);
+}
+
+.chen_footer_bottom {
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6f737b;
+}
+
+/* ================= 提示条 ================= */
+.chen_toast {
+  position: fixed;
+  left: 50%;
+  top: 84px;
+  transform: translate(-50%, -16px);
+  background: rgba(31, 35, 41, 0.92);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s;
+  z-index: 999;
+}
+
+.chen_toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ================= 数据来源状态 ================= */
+.chen_data_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_data_status .chen_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0a020;
+}
+
+.chen_data_status.is-online .chen_dot {
+  background: var(--chen-primary);
+}
+
+/* ================= 2026-12-03 新增：登录态、轮播、搜索历史、返回顶部 ================= */
+.chen_header.is-scrolled {
+  box-shadow: 0 6px 20px rgba(31, 35, 41, 0.08);
+}
+
+.chen_header_user {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--chen-text-2);
+  max-width: 140px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chen_header_user i {
+  color: var(--chen-primary);
+}
+
+/* 首页轮播 */
+.chen_carousel_section {
+  padding-top: 34px;
+}
+
+.chen_carousel {
+  position: relative;
+  height: 300px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--chen-shadow);
+  background: #0f172a;
+}
+
+.chen_carousel_track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.chen_carousel_slide {
+  flex: 0 0 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 64px;
+  color: #fff;
+  position: relative;
+}
+
+.chen_carousel_slide::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chen_carousel_slide.chen_slide_1 {
+  background: linear-gradient(120deg, #043f33, #00b98d 70%);
+}
+
+.chen_carousel_slide.chen_slide_2 {
+  background: linear-gradient(120deg, #1b2a4a, #3b82f6 72%);
+}
+
+.chen_carousel_slide.chen_slide_3 {
+  background: linear-gradient(120deg, #4a2416, #ff7a45 72%);
+}
+
+.chen_carousel_tag {
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.chen_carousel_title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chen_carousel_desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 560px;
+}
+
+.chen_carousel_more {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.chen_carousel_btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chen_carousel_btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.chen_carousel_prev {
+  left: 18px;
+}
+
+.chen_carousel_next {
+  right: 18px;
+}
+
+.chen_carousel_dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chen_carousel_dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.chen_carousel_dot.is-active {
+  width: 40px;
+  background: #fff;
+  animation: chen_dot_breath 1.8s ease-in-out infinite;
+}
+
+@keyframes chen_dot_breath {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* 搜索历史 */
+.chen_search_history {
+  width: 760px;
+  margin: 12px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--chen-text-3);
+  min-height: 24px;
+}
+
+.chen_search_history em {
+  font-style: normal;
+}
+
+.chen_search_history a {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--chen-border);
+  color: var(--chen-text-2);
+  transition: all 0.2s;
+}
+
+.chen_search_history a:hover {
+  color: var(--chen-primary);
+  border-color: var(--chen-primary);
+}
+
+.chen_search_history button {
+  border: none;
+  background: transparent;
+  color: var(--chen-text-3);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.chen_search_history button:hover {
+  color: var(--chen-orange);
+}
+
+/* 返回顶部 */
+.chen_backtop {
+  position: fixed;
+  right: 34px;
+  bottom: 48px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--chen-border);
+  background: var(--chen-white);
+  color: var(--chen-primary);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: var(--chen-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.3s;
+  z-index: 90;
+}
+
+.chen_backtop.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.chen_backtop:hover {
+  background: var(--chen-primary);
+  color: #fff;
+  border-color: var(--chen-primary);
+}
+
+/* ================= 登录 / 注册 ================= */
+.chen_auth_page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0 64px;
+  background: linear-gradient(150deg, #eafaf5 0%, #f5f7fb 60%, #eef5ff 100%);
+}
+
+.chen_auth_card {
+  width: 960px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  background: var(--chen-white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--chen-shadow-lg);
+}
+
+.chen_auth_aside {
+  padding: 48px 38px;
+  background: linear-gradient(160deg, #043f33, #00b98d 78%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chen_auth_aside h2 {
+  font-size: 26px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.chen_auth_aside p {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.chen_auth_aside ul {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.chen_auth_aside li i {
+  margin-right: 8px;
+}
+
+.chen_auth_form {
+  padding: 44px 52px 40px;
+}
+
+.chen_auth_title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.chen_auth_sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--chen-text-3);
+}
+
+.chen_auth_fields {
+  margin-top: 30px;
+  display: grid;
+  gap: 16px;
+}
+
+.chen_auth_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.chen_field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.chen_field label {
+  font-size: 13px;
+  color: var(--chen-text-2);
+}
+
+.chen_field label em {
+  color: var(--chen-orange);
+  font-style: normal;
+  margin-left: 3px;
+}
+
+.chen_field .chen_input,
+.chen_field .chen_select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius-sm);
+  background: #fafbfc;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.chen_field .chen_input:focus,
+.chen_field .chen_select:focus {
+  border-color: var(--chen-primary);
+  background: #fff;
+}
+
+.chen_field_error {
+  min-height: 16px;
+  font-size: 12px;
+  color: #e5484d;
+}
+
+.chen_captcha_row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.chen_captcha_row .chen_input {
+  flex: 1;
+}
+
+.chen_captcha_canvas {
+  width: 118px;
+  height: 44px;
+  border-radius: var(--chen-radius-sm);
+  border: 1px solid var(--chen-border);
+  cursor: pointer;
+  background: #fff;
+}
+
+.chen_auth_actions {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chen_auth_actions .chen_btn {
+  width: 100%;
+  height: 46px;
+  font-size: 15px;
+}
+
+.chen_auth_links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_auth_links a {
+  color: var(--chen-primary);
+}
+
+.chen_form_msg {
+  margin-top: 14px;
+  min-height: 20px;
+  font-size: 13px;
+  color: #e5484d;
+}
+
+.chen_form_msg.is-ok {
+  color: var(--chen-primary);
+}
+
+/* ================= 个人中心：后台入口 / 收藏 ================= */
+.chen_admin_entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--chen-radius-sm);
+  background: var(--chen-primary-light);
+  border: 1px dashed rgba(0, 185, 141, 0.45);
+  font-size: 13px;
+  color: var(--chen-primary-dark);
+  transition: all 0.2s;
+}
+
+.chen_admin_entry:hover {
+  background: #d9f5ec;
+  transform: translateY(-1px);
+}
+
+.chen_admin_entry span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chen_menu_list li a.chen_menu_admin {
+  color: var(--chen-primary-dark);
+  font-weight: 600;
+}
+
+.chen_fav_list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chen_fav_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--chen-border);
+  border-radius: var(--chen-radius-sm);
+  transition: all 0.2s;
+}
+
+.chen_fav_item:hover {
+  border-color: var(--chen-primary);
+  box-shadow: var(--chen-shadow);
+}
+
+.chen_fav_item strong {
+  font-size: 14px;
+}
+
+.chen_fav_item span {
+  font-size: 12px;
+  color: var(--chen-text-3);
+}
+
+.chen_fav_remove {
+  border: none;
+  background: transparent;
+  color: var(--chen-text-3);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.chen_fav_remove:hover {
+  color: var(--chen-orange);
+}
+
+.chen_guest_tip {
+  padding: 14px 16px;
+  border-radius: var(--chen-radius-sm);
+  background: #fff8ec;
+  border: 1px solid #ffe2b8;
+  font-size: 13px;
+  color: #9a6200;
+}
+
+.chen_guest_tip a {
+  color: var(--chen-primary-dark);
+  font-weight: 600;
 }

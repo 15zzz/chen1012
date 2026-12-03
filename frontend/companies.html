@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>名企招聘 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="companies">
+
+  <section class="chen_page_banner">
+    <div class="chen_container">
+      <div class="chen_breadcrumb"><a href="index.html">首页</a><span>/</span><span>名企招聘</span></div>
+      <h1 class="chen_page_title">名企招聘</h1>
+    </div>
+  </section>
+
+  <div class="chen_container" style="padding:24px 0 60px;">
+    <div class="chen_filter_panel">
+      <div class="chen_filter_row" id="chen_industry_row">
+        <span class="chen_filter_label">行业</span>
+        <div class="chen_filter_opts" id="chen_industry_opts"></div>
+      </div>
+      <div class="chen_filter_row">
+        <span class="chen_filter_label">搜索</span>
+        <div class="chen_filter_opts" style="align-items:center;gap:10px;">
+          <input id="chen_company_search" class="chen_input" style="width:320px;" type="text" placeholder="输入企业名称，如：字节跳动">
+          <button class="chen_btn chen_btn_primary" id="chen_company_search_btn" style="height:38px;">搜索企业</button>
+          <span class="chen_data_status" style="margin-left:auto;">共 <strong id="chen_company_count" style="color:#00b98d;font-size:15px;margin:0 3px;">0</strong> 家企业</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chen_company_grid" id="chen_company_list" style="grid-template-columns:repeat(3,1fr);"></div>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_app.js"></script>
+  <script>
+    document.addEventListener("chen:ready", function (e) {
+      const d = e.detail;
+      const state = { industry: "", keyword: "" };
+      const industries = Array.from(new Set(d.companies.map(function (c) { return c.industry; })));
+
+      function renderIndustry() {
+        const opts = ["全部"].concat(industries).map(function (name) {
+          const active = name === "全部" ? !state.industry : state.industry === name;
+          return '<span class="chen_filter_opt' + (active ? " is-active" : "") + '" data-industry="' + ChenApp.esc(name) + '">' + ChenApp.esc(name) + "</span>";
+        }).join("");
+        document.getElementById("chen_industry_opts").innerHTML = opts;
+      }
+
+      function renderList() {
+        const list = d.companies.filter(function (c) {
+          if (state.industry && c.industry !== state.industry) return false;
+          if (state.keyword && c.name.indexOf(state.keyword) === -1) return false;
+          return true;
+        });
+        document.getElementById("chen_company_count").textContent = list.length;
+        const wrap = document.getElementById("chen_company_list");
+        wrap.innerHTML = list.length
+          ? list.map(function (c) {
+              return '<div class="chen_company_card">' +
+                '<a href="companies-detail.html?id=' + c.id + '">' +
+                  '<div class="chen_company_card_head">' +
+                    '<div class="chen_company_card_logo" style="background:' + c.logo_color + '">' + ChenApp.esc(c.name.charAt(0)) + "</div>" +
+                    '<div><div class="chen_company_card_name">' + ChenApp.esc(c.name) + "</div>" +
+                    '<div class="chen_company_card_sub">' + ChenApp.esc(c.industry) + " · " + ChenApp.esc(c.stage) + "</div></div>" +
+                  "</div>" +
+                  '<div class="chen_company_card_tags">' + (c.tags || []).map(function (t) {
+                    return '<span class="chen_tag">' + ChenApp.esc(t) + "</span>";
+                  }).join("") + "</div>" +
+                  '<div class="chen_company_card_jobs"><span>' + ChenApp.esc(c.city) + " · " + ChenApp.esc(c.scale) + "</span><strong>" + c.jobs_count + " 个职位</strong></div>" +
+                "</a></div>";
+            }).join("")
+          : '<div class="chen_empty" style="grid-column:1/-1;"><i class="iconfont icon-sousuo"></i>没有找到符合条件的企业</div>';
+        console.log("chen: 企业列表渲染完成，共 " + list.length + " 家");
+      }
+
+      document.getElementById("chen_industry_opts").addEventListener("click", function (ev) {
+        const opt = ev.target.closest(".chen_filter_opt");
+        if (!opt) return;
+        const name = opt.dataset.industry;
+        state.industry = name === "全部" ? "" : name;
+        renderIndustry();
+        renderList();
+      });
+
+      document.getElementById("chen_company_search_btn").addEventListener("click", function () {
+        state.keyword = document.getElementById("chen_company_search").value.trim();
+        renderList();
+      });
+      document.getElementById("chen_company_search").addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          state.keyword = this.value.trim();
+          renderList();
+        }
+      });
+
+      renderIndustry();
+      renderList();
+    });
+  </script>
+</body>
+</html>

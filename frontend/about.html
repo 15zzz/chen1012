@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>关于本站 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+
+  <section class="chen_about_hero">
+    <div class="chen_container">
+      <h1>关于本站</h1>
+      <p>一个模仿「实习僧」的大学生实习就业平台 · 网页设计课程作业</p>
+    </div>
+  </section>
+
+  <div class="chen_container" style="padding:40px 0 60px;">
+    <div class="chen_about_grid" style="margin-bottom:24px;">
+      <div class="chen_about_card">
+        <i class="iconfont icon-sousuo"></i>
+        <h3>真实职位数据</h3>
+        <p>聚合互联网、人工智能、金融、制造等多个行业的实习与校招岗位，支持按城市、分类、学历多维度筛选。</p>
+      </div>
+      <div class="chen_about_card">
+        <i class="iconfont icon-jiju"></i>
+        <h3>名企一站式</h3>
+        <p>汇集字节跳动、腾讯、阿里云等知名企业，查看企业简介与在招职位，快速了解目标公司。</p>
+      </div>
+      <div class="chen_about_card">
+        <i class="iconfont icon-iconfonticon5"></i>
+        <h3>简历与投递</h3>
+        <p>在线维护个人简历与求职意向，追踪每一份投递的状态，让求职过程清晰可控。</p>
+      </div>
+      <div class="chen_about_card">
+        <i class="iconfont icon-jianjie"></i>
+        <h3>AI 简历诊断</h3>
+        <p>本地加权匹配算法给出可解释评分，再由大模型输出分维度修改建议，帮助同学看清差距。</p>
+      </div>
+    </div>
+
+    <div class="chen_card">
+      <h2 class="chen_article_title" style="margin-bottom:18px;">项目信息</h2>
+      <table class="chen_info_table">
+        <tr><th>项目名称</th><td>大学生实习就业网页</td></tr>
+        <tr><th>项目类别</th><td>自选 / 模仿（参考「实习僧」官网，PC 端）</td></tr>
+        <tr><th>姓名</th><td>陈卓然</td></tr>
+        <tr><th>学号</th><td>24001011012</td></tr>
+        <tr><th>前端技术</th><td>原生 HTML5 / CSS3 / JavaScript（ES6+），Canvas 粒子动画、轮播、滚动监听</td></tr>
+        <tr><th>后端与数据库</th><td>Supabase（PostgreSQL）+ 数据库函数 + Edge Function（LLM 代理）</td></tr>
+        <tr><th>扩展能力</th><td>加权可解释岗位匹配算法、AI 简历诊断与追问、后台仪表盘</td></tr>
+        <tr><th>适配终端</th><td>电脑端网页版（最小宽度 1200px）</td></tr>
+        <tr><th>页面清单</th><td>
+          <a href="index.html" style="color:#00b98d;">首页</a> ·
+          <a href="jobs.html" style="color:#00b98d;">实习职位</a> ·
+          <a href="companies.html" style="color:#00b98d;">名企招聘</a> ·
+          <a href="ai-review.html" style="color:#00b98d;">AI 简历诊断</a> ·
+          <a href="resume.html" style="color:#00b98d;">个人中心（我的）</a> ·
+          <a href="login.html" style="color:#00b98d;">登录</a> ·
+          <a href="register.html" style="color:#00b98d;">注册</a> ·
+          <a href="about.html" style="color:#00b98d;">关于本站</a> ·
+          <a href="admin/index.html" style="color:#00b98d;">后台管理</a>
+        </td></tr>
+      </table>
+    </div>
+
+    <div class="chen_card" style="margin-top:16px;">
+      <h2 class="chen_article_title" style="margin-bottom:16px;">数据说明</h2>
+      <div class="chen_article">
+        <p>本站数据表包括：企业表（chen_companies）、职位表（chen_jobs）、职位分类表（chen_categories）、学生表（chen_students）、投递记录表（chen_applications），以及账号表（chen_users）与会话表（chen_sessions），每张业务表均提供 20 条以上的模拟数据。</p>
+        <p>页面统一通过 chen_api.js 接口层访问数据，响应格式为 { code, message, data }。登录、后台增删改查、统计图表均由数据库函数完成鉴权与查询；AI 诊断通过 Supabase Edge Function 代理调用大模型，API Key 仅保存在服务端。</p>
+        <p>页面加载时优先从 Supabase 云端数据库读取数据；若尚未配置数据库连接或读取失败，则自动降级为本地模拟数据，保证演示效果。所有读取结果与错误信息均输出至浏览器控制台。</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_app.js"></script>
+</body>
+</html>

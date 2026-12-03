@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>职位详情 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="jobs">
+
+  <section class="chen_page_banner">
+    <div class="chen_container">
+      <div class="chen_breadcrumb"><a href="index.html">首页</a><span>/</span><a href="jobs.html">实习职位</a><span>/</span><span id="chen_crumb">职位详情</span></div>
+    </div>
+  </section>
+
+  <div class="chen_container chen_detail_layout">
+    <main class="chen_detail_main" id="chen_detail_main">
+      <div class="chen_empty"><i class="iconfont icon-sousuo"></i>职位信息加载中…</div>
+    </main>
+    <aside class="chen_detail_aside" id="chen_detail_aside"></aside>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_app.js"></script>
+  <script>
+    document.addEventListener("chen:ready", function (e) {
+      const d = e.detail;
+      const id = Number(ChenApp.qs("id")) || d.jobs[0].id;
+      const job = d.jobs.find(function (j) { return Number(j.id) === id; });
+
+      if (!job) {
+        document.getElementById("chen_detail_main").innerHTML =
+          '<div class="chen_empty"><i class="iconfont icon-sousuo"></i>未找到该职位</div>';
+        return;
+      }
+
+      const company = ChenApp.findCompany(job.company_id) || {};
+      document.title = job.title + " - 大学生实习就业网页";
+      document.getElementById("chen_crumb").textContent = job.title;
+
+      const duty = (job.duty || []).map(function (t) { return "<li>" + ChenApp.esc(t) + "</li>"; }).join("");
+      const require = (job.require || []).map(function (t) { return "<li>" + ChenApp.esc(t) + "</li>"; }).join("");
+      const tags = (job.tags || []).map(function (t) {
+        return '<span class="chen_tag chen_tag_green">' + ChenApp.esc(t) + "</span>";
+      }).join("");
+
+      document.getElementById("chen_detail_main").innerHTML =
+        '<div class="chen_card">' +
+          '<div class="chen_detail_head">' +
+            '<div>' +
+              '<h1 class="chen_detail_title">' + ChenApp.esc(job.title) + "</h1>" +
+              '<div class="chen_detail_meta">' + tags + "</div>" +
+              '<div class="chen_detail_meta" style="color:#646a73;font-size:13px;">' +
+                '<span><i class="iconfont icon-test12"></i> ' + ChenApp.esc(job.city) + "·" + ChenApp.esc(job.district) + "</span>" +
+                '<span style="margin-left:14px;"><i class="iconfont icon-test2"></i> ' + ChenApp.esc(job.category) + "</span>" +
+                '<span style="margin-left:14px;"><i class="iconfont icon-test1"></i> ' + ChenApp.esc(job.publish_time) + " 发布</span>" +
+              "</div>" +
+            "</div>" +
+            '<div class="chen_detail_salary">' + ChenApp.esc(ChenApp.formatSalary(job)) + "</div>" +
+          "</div>" +
+          '<div class="chen_detail_info_grid">' +
+            '<div class="chen_info_item">职位类型<strong>' + ChenApp.esc(job.job_type) + "</strong></div>" +
+            '<div class="chen_info_item">实习时长<strong>' + ChenApp.esc(job.duration) + "</strong></div>" +
+            '<div class="chen_info_item">每周到岗<strong>' + job.days_per_week + " 天</strong></div>" +
+            '<div class="chen_info_item">学历要求<strong>' + ChenApp.esc(job.degree) + "</strong></div>" +
+            '<div class="chen_info_item">工作地点<strong>' + ChenApp.esc(job.city + " " + job.district) + "</strong></div>" +
+            '<div class="chen_info_item">浏览热度<strong>' + job.view_count + " 人看过</strong></div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="chen_card chen_article">' +
+          '<h2 class="chen_article_title">岗位职责</h2><ul>' + duty + "</ul>" +
+          '<h2 class="chen_article_title" style="margin-top:26px;">任职要求</h2><ul>' + require + "</ul>" +
+        "</div>";
+
+      // 相似职位
+      const similar = d.jobs.filter(function (j) {
+        return j.id !== job.id && (j.category === job.category || j.city === job.city);
+      }).slice(0, 4);
+
+      document.getElementById("chen_detail_aside").innerHTML =
+        '<div class="chen_card">' +
+          '<div class="chen_company_aside_head">' +
+            '<div class="chen_company_aside_logo" style="background:' + (company.logo_color || "#00b98d") + '">' +
+              ChenApp.esc((company.name || job.company_name).charAt(0)) + "</div>" +
+            "<div><div style=\"font-size:16px;font-weight:600;\">" + ChenApp.esc(company.name || job.company_name) + "</div>" +
+            '<div style="font-size:12px;color:#9599a2;margin-top:2px;">' + ChenApp.esc(company.industry || "") + " · " + ChenApp.esc(company.scale || "") + "</div></div>" +
+          "</div>" +
+          '<ul class="chen_info_rows" style="margin-top:6px;">' +
+            "<li><span>融资阶段</span><span>" + ChenApp.esc(company.stage || "-") + "</span></li>" +
+            "<li><span>所在城市</span><span>" + ChenApp.esc(company.city || job.city) + "</span></li>" +
+            "<li><span>在招职位</span><span>" + (company.jobs_count || 0) + " 个</span></li>" +
+          "</ul>" +
+          '<div class="chen_apply_bar" style="margin-top:16px;">' +
+            '<button class="chen_btn chen_btn_primary chen_btn_block" id="chen_apply_btn">立即投递</button>' +
+            '<button class="chen_btn chen_btn_ghost" id="chen_collect_btn" title="收藏"><i class="iconfont icon-shoucang"></i></button>' +
+          "</div>" +
+          '<a class="chen_btn chen_btn_ghost chen_btn_block" style="margin-top:10px;" href="companies-detail.html?id=' + company.id + '">查看企业主页</a>' +
+        "</div>" +
+        '<div class="chen_card">' +
+          '<div class="chen_side_title">相似职位</div>' +
+          '<ul class="chen_similar_list">' +
+            similar.map(function (j) {
+              return '<li><a href="jobs-detail.html?id=' + j.id + '"><div class="chen_similar_title"><span>' + ChenApp.esc(j.title) +
+                "</span><em>" + ChenApp.esc(ChenApp.formatSalary(j)) + "</em></div>" +
+                '<div class="chen_similar_meta">' + ChenApp.esc(j.company_name) + " · " + ChenApp.esc(j.city) + "</div></a></li>";
+            }).join("") +
+          "</ul>" +
+        "</div>";
+
+      document.getElementById("chen_apply_btn").addEventListener("click", async function () {
+        const token = ChenAuth.getToken();
+        if (!token || ChenAuth.isExpired()) {
+          ChenApp.toast("请先登录后再投递");
+          setTimeout(function () { location.href = "login.html"; }, 800);
+          return;
+        }
+        const res = await ChenApi.applyJob(token, job.id);
+        console.log("chen: 投递接口返回", res);
+        if (res.code === 0) {
+          ChenApp.toast("投递成功，请前往「我的」查看投递记录");
+        } else if (res.code === 401) {
+          ChenAuth.clear();
+          ChenApp.toast(res.message || "登录已过期，请重新登录");
+          setTimeout(function () { location.href = "login.html"; }, 800);
+        } else {
+          ChenApp.toast(res.message || "投递失败");
+        }
+      });
+      document.getElementById("chen_collect_btn").addEventListener("click", function () {
+        const FAV_KEY = "chen_favorites";
+        let ids = [];
+        try { ids = JSON.parse(localStorage.getItem(FAV_KEY) || "[]").map(Number); } catch (err) { ids = []; }
+        const exists = ids.indexOf(Number(job.id)) !== -1;
+        ids = exists ? ids.filter(function (x) { return x !== Number(job.id); }) : ids.concat([Number(job.id)]);
+        localStorage.setItem(FAV_KEY, JSON.stringify(ids));
+        console.log("chen: 收藏列表", ids);
+        ChenApp.toast(exists ? "已取消收藏" : "已收藏该职位");
+      });
+    });
+  </script>
+</body>
+</html>

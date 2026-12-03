@@ -1,40 +1,39 @@
 /*
 姓名：陈卓然 | 学号：24001011012 |
-时间：2026-11-30 | 大模型：DeepSeek-V4-Pro
+时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
+说明：首页首屏 Canvas 粒子连线背景动画（仅作用于 .chen_hero 区域）。
 */
 
 (function () {
   const chen_canvas = document.getElementById("chen_bg_canvas");
+  if (!chen_canvas) return;
   const chen_ctx = chen_canvas.getContext("2d");
+  const chen_hero = chen_canvas.parentElement;
 
   let chen_width = 0;
   let chen_height = 0;
   let chen_particles = [];
   const chen_mouse = { x: null, y: null };
 
-  const CHEN_PARTICLE_COUNT = 90;
-  const CHEN_LINK_DISTANCE = 140;
-  const CHEN_COLORS = ["#22d3ee", "#a78bfa", "#34d399", "#f472b6"];
+  const CHEN_LINK_DISTANCE = 130;
+  const CHEN_COLORS = ["#00b98d", "#22d3b0", "#3b82f6", "#ff9c6e"];
 
   function chen_resize() {
-    chen_width = chen_canvas.width = window.innerWidth;
-    chen_height = chen_canvas.height = window.innerHeight;
+    chen_width = chen_canvas.width = chen_hero.offsetWidth;
+    chen_height = chen_canvas.height = chen_hero.offsetHeight;
   }
 
   function chen_init_particles() {
     chen_particles = [];
-    const chen_count = Math.min(
-      CHEN_PARTICLE_COUNT,
-      Math.floor((chen_width * chen_height) / 14000)
-    );
+    const chen_count = Math.min(70, Math.floor((chen_width * chen_height) / 16000));
     for (let i = 0; i < chen_count; i++) {
       chen_particles.push({
         x: Math.random() * chen_width,
         y: Math.random() * chen_height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
         r: Math.random() * 2 + 1,
-        color: CHEN_COLORS[Math.floor(Math.random() * CHEN_COLORS.length)],
+        color: CHEN_COLORS[Math.floor(Math.random() * CHEN_COLORS.length)]
       });
     }
   }
@@ -43,17 +42,15 @@
     for (const p of chen_particles) {
       p.x += p.vx;
       p.y += p.vy;
-
       if (p.x < 0 || p.x > chen_width) p.vx *= -1;
       if (p.y < 0 || p.y > chen_height) p.vy *= -1;
-
-      if (chen_mouse.x !== null && chen_mouse.y !== null) {
+      if (chen_mouse.x !== null) {
         const dx = chen_mouse.x - p.x;
         const dy = chen_mouse.y - p.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 160 && dist > 0.001) {
-          p.x += (dx / dist) * 0.4;
-          p.y += (dy / dist) * 0.4;
+        if (dist < 150 && dist > 0.001) {
+          p.x += (dx / dist) * 0.35;
+          p.y += (dy / dist) * 0.35;
         }
       }
     }
@@ -68,8 +65,8 @@
         const b = chen_particles[j];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist < CHEN_LINK_DISTANCE) {
-          const alpha = (1 - dist / CHEN_LINK_DISTANCE) * 0.35;
-          chen_ctx.strokeStyle = "rgba(148, 163, 184, " + alpha + ")";
+          const alpha = (1 - dist / CHEN_LINK_DISTANCE) * 0.22;
+          chen_ctx.strokeStyle = "rgba(0, 185, 141, " + alpha + ")";
           chen_ctx.lineWidth = 1;
           chen_ctx.beginPath();
           chen_ctx.moveTo(a.x, a.y);
@@ -80,10 +77,12 @@
     }
 
     for (const p of chen_particles) {
+      chen_ctx.globalAlpha = 0.55;
       chen_ctx.fillStyle = p.color;
       chen_ctx.beginPath();
       chen_ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       chen_ctx.fill();
+      chen_ctx.globalAlpha = 1;
     }
   }
 
@@ -98,26 +97,19 @@
       chen_resize();
       chen_init_particles();
     });
-    window.addEventListener("mousemove", function (e) {
-      chen_mouse.x = e.clientX;
-      chen_mouse.y = e.clientY;
+    chen_hero.addEventListener("mousemove", function (e) {
+      const rect = chen_hero.getBoundingClientRect();
+      chen_mouse.x = e.clientX - rect.left;
+      chen_mouse.y = e.clientY - rect.top;
     });
-    window.addEventListener("mouseleave", function () {
+    chen_hero.addEventListener("mouseleave", function () {
       chen_mouse.x = null;
       chen_mouse.y = null;
     });
   }
 
-  function chen_init() {
-    chen_resize();
-    chen_init_particles();
-    chen_bind_events();
-    chen_loop();
-  }
-
-  chen_init();
-  console.log(
-    "chen: 页面初始化完成，supabase 库已加载:",
-    typeof window.supabase !== "undefined"
-  );
+  chen_resize();
+  chen_init_particles();
+  chen_bind_events();
+  chen_loop();
 })();

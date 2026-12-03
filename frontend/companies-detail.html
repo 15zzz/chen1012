@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<!--
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>企业详情 - 大学生实习就业网页</title>
+  <link rel="stylesheet" href="fonts/font_5244823_h9u2pshupqr/iconfont.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="companies">
+
+  <section class="chen_page_banner">
+    <div class="chen_container">
+      <div class="chen_breadcrumb"><a href="index.html">首页</a><span>/</span><a href="companies.html">名企招聘</a><span>/</span><span id="chen_crumb">企业详情</span></div>
+    </div>
+  </section>
+
+  <div class="chen_container" id="chen_company_detail" style="padding:24px 0 60px;">
+    <div class="chen_empty"><i class="iconfont icon-jiju"></i>企业信息加载中…</div>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/chen_config.js"></script>
+  <script src="js/chen_data.js"></script>
+  <script src="js/chen_api.js"></script>
+  <script src="js/chen_auth.js"></script>
+  <script src="js/chen_app.js"></script>
+  <script>
+    document.addEventListener("chen:ready", function (e) {
+      const d = e.detail;
+      const id = Number(ChenApp.qs("id")) || d.companies[0].id;
+      const company = d.companies.find(function (c) { return Number(c.id) === id; });
+
+      if (!company) {
+        document.getElementById("chen_company_detail").innerHTML =
+          '<div class="chen_empty"><i class="iconfont icon-jiju"></i>未找到该企业</div>';
+        return;
+      }
+
+      const jobs = d.jobs.filter(function (j) { return Number(j.company_id) === id; });
+      document.title = company.name + " - 大学生实习就业网页";
+      document.getElementById("chen_crumb").textContent = company.name;
+
+      const jobCards = jobs.length
+        ? jobs.map(function (j) { return ChenApp.jobCard(j, company); }).join("")
+        : '<div class="chen_empty"><i class="iconfont icon-sousuo"></i>该企业暂无在招职位</div>';
+
+      document.getElementById("chen_company_detail").innerHTML =
+        '<div class="chen_card" style="display:flex;align-items:center;gap:22px;">' +
+          '<div class="chen_company_card_logo" style="width:76px;height:76px;border-radius:14px;font-size:30px;background:' + company.logo_color + '">' +
+            ChenApp.esc(company.name.charAt(0)) + "</div>" +
+          '<div style="flex:1;">' +
+            '<div style="display:flex;align-items:center;gap:10px;">' +
+              '<h1 style="font-size:26px;font-weight:700;">' + ChenApp.esc(company.name) + "</h1>" +
+              '<span class="chen_tag chen_tag_green">已认证</span>' +
+            "</div>" +
+            '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+              (company.tags || []).map(function (t) { return '<span class="chen_tag">' + ChenApp.esc(t) + "</span>"; }).join("") +
+            "</div>" +
+            '<div style="margin-top:14px;display:flex;gap:36px;font-size:13px;color:#646a73;">' +
+              "<span>行业：" + ChenApp.esc(company.industry) + "</span>" +
+              "<span>规模：" + ChenApp.esc(company.scale) + "</span>" +
+              "<span>融资：" + ChenApp.esc(company.stage) + "</span>" +
+              "<span>城市：" + ChenApp.esc(company.city) + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<div style="text-align:center;">' +
+            '<div style="font-size:30px;font-weight:700;color:#00b98d;">' + company.jobs_count + "</div>" +
+            '<div style="font-size:12px;color:#9599a2;">在招职位</div>' +
+          "</div>" +
+        "</div>" +
+        '<div class="chen_card chen_article">' +
+          '<h2 class="chen_article_title">企业简介</h2>' +
+          "<p>" + ChenApp.esc(company.desc) + "</p>" +
+        "</div>" +
+        '<div class="chen_section_head" style="margin:8px 0 16px;">' +
+          '<h2 class="chen_section_title">在招职位</h2>' +
+        "</div>" +
+        '<div class="chen_job_list">' + jobCards + "</div>";
+
+      console.log("chen: 企业详情渲染完成", company.name, "在招职位 " + jobs.length + " 个");
+    });
+  </script>
+</body>
+</html>
+
