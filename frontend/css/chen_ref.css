@@ -1,0 +1,1208 @@
+﻿/*
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+说明：首页高保真样式，由参考项目 style.css 迁移，类名前缀改为 chen_ref-_。
+*/
+/*
+  ============================================================
+  大学生实习就业网站 全局样式表
+  设计制作：陈卓然  学号：24001011012  班级：计科24010班
+  大连东软信息学院《高级网页设计I》四级项目
+  说明：布局全部使用 flex / grid，未使用 float 与 table；
+        全部使用 class 选择器（前缀 chen_ref- 为姓名缩写）；
+        :root 中定义全局公共变量，.chen_ref-container 等为公共类。
+  ============================================================
+*/
+
+/* ============ 全局公共 CSS（reset + 变量 + 公共类） ============ */
+:root {
+    --chen_ref-blue: #6aa2e4;            /* 实习僧品牌蓝 */
+    --chen_ref-blue-dark: #5f92cd;
+    --chen_ref-blue-light: #f0f6fc;
+    --chen_ref-orange: #ff8f2e;          /* 薪资强调色 */
+    --chen_ref-text: #303133;            /* 主文字 */
+    --chen_ref-text-sub: #606266;        /* 次要文字 */
+    --chen_ref-text-muted: #909399;      /* 辅助文字 */
+    --chen_ref-line: #ebeef5;            /* 边框线 */
+    --chen_ref-bg: #f5f7fa;              /* 页面浅灰背景 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font: inherit;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--chen_ref-text);
+    background: #fff;
+    line-height: 1.6;
+}
+
+/* 公共容器：居中限宽（对照实习僧 1080px 版心） */
+.chen_ref-container {
+    width: 1080px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* 公共搜索框（主搜索区复用） */
+.chen_ref-search {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dfe5ee;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.chen_ref-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 14px;
+    height: 42px;
+    font-size: 15px;
+    color: var(--chen_ref-text);
+}
+
+.chen_ref-search-input::placeholder {
+    color: #b9bfc7;
+}
+
+.chen_ref-search-btn {
+    flex: 0 0 auto;
+    width: 149px;
+    height: 42px;
+    background: var(--chen_ref-blue);
+    color: #fff;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.chen_ref-search-btn:hover {
+    background: var(--chen_ref-blue-dark);
+}
+
+/* ============ 顶部导航栏（网页元素一） ============ */
+.chen_ref-header {
+    background: #fff;
+    border-bottom: 1px solid var(--chen_ref-line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.chen_ref-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 64px;
+}
+
+.chen_ref-logo {
+    display: flex;
+    align-items: center;
+}
+
+.chen_ref-logo-img {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
+.chen_ref-logo-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #88b5e9, var(--chen_ref-blue));
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.chen_ref-logo-box {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.chen_ref-logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--chen_ref-blue);
+    letter-spacing: 2px;
+}
+
+.chen_ref-logo-en {
+    font-size: 10px;
+    color: var(--chen_ref-text-muted);
+    letter-spacing: 1px;
+}
+
+.chen_ref-city {
+    color: var(--chen_ref-blue);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.chen_ref-city-switch {
+    font-style: normal;
+    font-size: 12px;
+    color: var(--chen_ref-text-muted);
+    margin-left: 2px;
+}
+
+.chen_ref-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
+}
+
+.chen_ref-nav-item {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    color: var(--chen_ref-text);
+    white-space: nowrap;
+}
+
+.chen_ref-nav-item:hover {
+    color: var(--chen_ref-blue);
+}
+
+.chen_ref-nav-item.chen_ref-active {
+    color: var(--chen_ref-blue);
+    font-weight: 700;
+}
+
+.chen_ref-badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 4px;
+    border-radius: 4px 4px 4px 0;
+    font-size: 10px;
+    font-style: normal;
+    color: #fff;
+    vertical-align: top;
+    line-height: 14px;
+}
+
+.chen_ref-badge-hot {
+    background: #f56c6c;
+}
+
+.chen_ref-badge-new {
+    background: #e6a23c;
+}
+
+/* 右上角「同学」App 入口（陈卓然 24001011012） */
+.chen_ref-entry-btn {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--chen_ref-text);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.chen_ref-entry-btn:hover {
+    color: var(--chen_ref-blue);
+}
+
+.chen_ref-entry-img {
+    display: block;
+    width: 30px;
+    height: 35px;
+}
+
+/* ============ 首屏：推广卡+分类侧栏 / 搜索+Banner+小卡片 ============ */
+.chen_ref-hero {
+    background: #fff;
+    padding: 12px 0 10px;
+}
+
+.chen_ref-hero-inner {
+    display: grid;
+    grid-template-columns: 269px minmax(0, 1fr);
+    gap: 11px;
+    align-items: stretch;
+}
+
+/* ---- 左侧：简历直达推广卡 + 全部分类侧栏 ---- */
+.chen_ref-side {
+    display: flex;
+    flex-direction: column;
+}
+
+.chen_ref-promo {
+    display: block;
+    margin: 5px 0 28px;
+}
+
+.chen_ref-promo-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.chen_ref-promo-title {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+/* 右侧文档插画 + AI 徽标 */
+.chen_ref-promo-doc {
+    position: absolute;
+    right: 14px;
+    top: 16px;
+    width: 56px;
+    height: 74px;
+    background: #e8f0ff;
+    border-radius: 8px;
+    transform: rotate(8deg);
+}
+
+.chen_ref-promo-ai {
+    position: absolute;
+    right: 52px;
+    top: 34px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #2e7cf6;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-style: normal;
+    border-radius: 8px;
+}
+
+.chen_ref-promo-btn {
+    display: inline-block;
+    margin-top: 9px;
+    background: #fff;
+    color: #2e6fd8;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* ---- 右侧主栏：职位数 + 搜索 ---- */
+.chen_ref-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chen_ref-count {
+    font-size: 13px;
+    color: #333;
+    line-height: 18px;
+    margin-bottom: 15px;
+}
+
+/* 职位数量：每个数字一个独立小方块（数字瓦片） */
+.chen_ref-count strong {
+    color: #5b9be0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 4px;
+    vertical-align: -2px;
+}
+
+.chen_ref-digit {
+    font-style: normal;
+}
+
+.chen_ref-main-search {
+    height: 46px;
+    margin-bottom: 10px;
+}
+
+.chen_ref-search-type {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: var(--chen_ref-text);
+    border-right: 1px solid var(--chen_ref-line);
+}
+
+.chen_ref-type-arrow {
+    font-style: normal;
+    font-size: 11px;
+    color: var(--chen_ref-text-muted);
+}
+
+.chen_ref-hot {
+    font-size: 12px;
+    color: var(--chen_ref-text-muted);
+    line-height: 16px;
+    margin-bottom: 30px;
+}
+
+.chen_ref-hot-word {
+    color: #3f76d6;
+    margin-right: 10px;
+}
+
+.chen_ref-hot-word:hover {
+    text-decoration: underline;
+}
+
+.chen_ref-cat {
+    flex: 1 1 auto;
+    background: #fff;
+    border: 1px solid #eef0f4;
+    border-radius: 8px;
+    padding: 8px 17px 4px;
+}
+
+.chen_ref-cat-all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 28px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--chen_ref-text);
+    margin-bottom: 2px;
+}
+
+.chen_ref-cat-arrow {
+    font-style: normal;
+    color: var(--chen_ref-text-muted);
+}
+
+.chen_ref-cat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.chen_ref-cat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    min-width: 0;
+}
+
+.chen_ref-cat-list .chen_ref-cat-item:last-child {
+    border-bottom: 0;
+}
+
+/* 头部右侧圆形翻页按钮 */
+.chen_ref-cat-btn {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-left: 6px;
+    border: 1px solid #e3e6ec;
+    border-radius: 50%;
+    font-style: normal;
+    font-size: 13px;
+    color: #c2c8d0;
+}
+
+.chen_ref-cat-btn-dark {
+    background: #3b4148;
+    border-color: #3b4148;
+    color: #fff;
+}
+
+.chen_ref-cat-name {
+    flex: 0 0 auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--chen_ref-text);
+    white-space: nowrap;
+}
+
+.chen_ref-cat-name:hover {
+    color: var(--chen_ref-blue);
+}
+
+.chen_ref-cat-tags {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    color: #555b63;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 每个分类行右侧的 › 箭头 */
+.chen_ref-cat-go {
+    flex: 0 0 auto;
+    font-style: normal;
+    color: #9aa0a8;
+    font-size: 15px;
+}
+
+/* ---- 中间：Banner（德勤校招主题，深色） ---- */
+.chen_ref-banner {
+    height: 299px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.chen_ref-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 左上角品牌标识 / 右上角中文品牌 */
+.chen_ref-banner-logo {
+    position: absolute;
+    left: 24px;
+    top: 16px;
+    color: #86bc25;
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: .5px;
+}
+
+/* 绿色主张语（德专注于你 / 勤路可期） */
+.chen_ref-banner-text strong {
+    font-size: 22px;
+    color: #86bc25;
+    letter-spacing: 3px;
+}
+
+/* ---- 右侧主栏：Banner 下方推广小卡片 ---- */
+.chen_ref-minis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.chen_ref-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 96px;
+    background: #fff;
+    border: 1px solid var(--chen_ref-line);
+    border-radius: 6px;
+    padding: 0 12px;
+    min-width: 0;
+}
+
+.chen_ref-mini-img {
+    flex: 0 0 auto;
+    max-height: 76px;
+    max-width: 62%;
+    width: auto;
+    height: auto;
+}
+
+/* 养生堂×农夫山泉：白底红字 logo */
+.chen_ref-mini-logo-white {
+    background: #fff;
+    border: 1px solid #eee;
+    color: #d0021b;
+}
+
+.chen_ref-mini-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12px;
+    color: #4b8fe8;
+    line-height: 1.4;
+}
+
+/* ============ 公共板块 ============ */
+.chen_ref-section {
+    padding: 0;
+}
+
+/* 活动色条区 / 职位列表区的区块间距（对照实测值） */
+.chen_ref-section-cta {
+    margin-top: 21px;
+}
+
+.chen_ref-section-jobs {
+    margin-top: 20px;
+}
+
+.chen_ref-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.chen_ref-tabs {
+    display: flex;
+    gap: 12px;
+}
+
+.chen_ref-tab {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--chen_ref-text);
+    padding: 4px 2px;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.chen_ref-tab.chen_ref-tab-active {
+    color: var(--chen_ref-blue);
+    border-bottom-color: var(--chen_ref-blue);
+}
+
+.chen_ref-more {
+    color: var(--chen_ref-text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.chen_ref-more:hover {
+    color: var(--chen_ref-blue);
+}
+
+/* ============ 网页元素二：热门企业（上图下文） ============ */
+.chen_ref-companies {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 21px;
+    margin-top: 8px;
+}
+
+.chen_ref-company {
+    background: #fff;
+    border: 1px solid var(--chen_ref-line);
+    border-radius: 8px;
+    height: 90px;
+    padding: 11px 4px 0;
+    text-align: center;
+}
+
+.chen_ref-company:hover {
+    box-shadow: 0 6px 16px rgba(95, 146, 205, .18);
+}
+
+.chen_ref-company-logo-img {
+    display: block;
+    max-height: 52px;
+    max-width: 82%;
+    margin: 0 auto 7px;
+    width: auto;
+    height: auto;
+}
+
+/* 白底品牌色字（对照真实站 logo 形态） */
+.chen_ref-logo-nio {
+    background: #fff;
+    border: 1px solid var(--chen_ref-line);
+    color: #17323f;
+    font-weight: 800;
+}
+
+.chen_ref-company-name {
+    font-size: 12px;
+    color: var(--chen_ref-text-sub);
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============ 活动推广色条（一排三张） ============ */
+.chen_ref-ctas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.chen_ref-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 49px;
+    border-radius: 6px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.chen_ref-cta h3 {
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+}
+
+/* 标题前白色小图标 */
+.chen_ref-cta-ico {
+    font-style: normal;
+    margin-right: 7px;
+    display: inline-flex;
+    vertical-align: -4px;
+}
+
+/* 左侧同色系浅色装饰块 */
+.chen_ref-cta-deco {
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .22);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.chen_ref-cta-green {
+    background: #2edd7e;
+}
+
+.chen_ref-cta-blue {
+    background: #51a5fd;
+}
+
+.chen_ref-cta-orange {
+    background: #ffb64d;
+}
+
+/* ============ 网页元素三：tab 切换 + 职位列表 ============ */
+/* tab 行右侧：实习/校招复选框 + 查看更多 */
+.chen_ref-head-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.chen_ref-check {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--chen_ref-text-sub);
+}
+
+/* 已勾选状态的蓝色小方块 */
+.chen_ref-check-box {
+    display: grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    background: var(--chen_ref-blue);
+    color: #fff;
+    font-size: 10px;
+    font-style: normal;
+    line-height: 1;
+}
+
+.chen_ref-job-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.chen_ref-job-item {
+    position: relative;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 22px 22px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    overflow: hidden;
+}
+
+.chen_ref-job-item:hover {
+    box-shadow: 0 6px 16px rgba(95, 146, 205, .18);
+}
+
+/* 左上角薄荷绿角标（校招 / 实习） */
+.chen_ref-job-ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-top: 40px solid #44dab7;
+    border-right: 40px solid transparent;
+    border-radius: 8px 0 0 0;
+}
+
+.chen_ref-ribbon-txt {
+    position: absolute;
+    top: -32px;
+    left: 5px;
+    width: 24px;
+    text-align: center;
+    color: #fff;
+    font-size: 12px;
+    font-style: normal;
+    transform: rotate(-45deg);
+}
+
+/* 职位名后的描边 HOT 徽标 */
+.chen_ref-job-hot {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 4px;
+    border: 1px solid #ff3662;
+    border-radius: 4px;
+    background: #fff;
+    color: #ff3662;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    vertical-align: 2px;
+}
+
+.chen_ref-job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.chen_ref-job-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--chen_ref-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chen_ref-job-name:hover {
+    color: var(--chen_ref-blue);
+}
+
+.chen_ref-job-salary {
+    flex: 0 0 auto;
+    color: #fd8150;
+    font-weight: 700;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.chen_ref-job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 24px;
+}
+
+.chen_ref-job-tags li {
+    padding: 3px 10px;
+    background: #f5f6f7;
+    border-radius: 14px;
+    color: var(--chen_ref-text-sub);
+    font-size: 13px;
+}
+
+/* 末尾「···」标签 */
+.chen_ref-job-tags li.chen_ref-tag-more {
+    color: #b9bfc7;
+    letter-spacing: 1px;
+}
+
+.chen_ref-job-info {
+    color: #999;
+    font-size: 13px;
+}
+
+.chen_ref-job-info i {
+    font-style: normal;
+    margin: 0 8px;
+    color: #d5d8dd;
+}
+
+.chen_ref-job-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--chen_ref-line);
+    padding-top: 10px;
+    margin-top: auto;
+}
+
+.chen_ref-job-logo {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.chen_ref-jl-iqy {
+    background: #00be06;
+}
+
+.chen_ref-jl-mi {
+    background: #ff6900;
+}
+
+.chen_ref-jl-wy {
+    background: #d43c33;
+}
+
+.chen_ref-jl-dhl {
+    background: #ffcc00;
+    color: #303133;
+}
+
+.chen_ref-jl-zl {
+    background: #2f6e9e;
+}
+
+.chen_ref-jl-ore {
+    background: #1c1c1e;
+    font-size: 9px;
+}
+
+.chen_ref-jl-dd {
+    background: #ff7a45;
+}
+
+.chen_ref-jl-bd {
+    background: #2932e1;
+}
+
+.chen_ref-jl-mg {
+    background: #ffac2e;
+}
+
+.chen_ref-jl-ks {
+    background: #ff6d00;
+}
+
+.chen_ref-jl-nc {
+    background: #6b4c2a;
+}
+
+.chen_ref-jl-zj {
+    background: #b08b5d;
+}
+
+.chen_ref-jl-zj2 {
+    background: #325ab4;
+}
+
+.chen_ref-jl-be {
+    background: #10595a;
+}
+
+.chen_ref-jl-jd {
+    background: #e1251b;
+}
+
+.chen_ref-jl-dtt {
+    background: #86bc25;
+}
+
+.chen_ref-jl-pf {
+    background: #0093d0;
+}
+
+.chen_ref-jl-sn {
+    background: #7d3f98;
+}
+
+.chen_ref-jl-bl {
+    background: #fb7299;
+    font-size: 10px;
+}
+
+.chen_ref-jl-pwc {
+    background: #d04a02;
+}
+
+.chen_ref-job-company {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--chen_ref-text-sub);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chen_ref-job-field {
+    flex: 0 1 auto;
+    min-width: 0;
+    color: var(--chen_ref-text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chen_ref-job-more {
+    display: flex;
+    justify-content: center;
+    padding: 18px 0 8px;
+}
+
+.chen_ref-job-more-btn {
+    padding: 9px 46px;
+    border-radius: 20px;
+    background: var(--chen_ref-blue);
+    color: #fff;
+    font-size: 14px;
+}
+
+.chen_ref-job-more-btn:hover {
+    background: var(--chen_ref-blue-dark);
+}
+
+/* ============ 作者个人信息 ============ */
+.chen_ref-author {
+    margin-top: 26px;
+    background: linear-gradient(135deg, #88b5e9, var(--chen_ref-blue));
+    color: #fff;
+    padding: 22px 0;
+}
+
+.chen_ref-author-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.chen_ref-avatar {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .22);
+    border: 2px solid rgba(255, 255, 255, .8);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.chen_ref-author-name {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.chen_ref-author-meta {
+    font-size: 13px;
+    opacity: .94;
+    line-height: 1.8;
+}
+
+/* ============ 页脚 ============ */
+.chen_ref-footer {
+    background: #fafafa;
+    border-top: 1px solid var(--chen_ref-line);
+    padding: 30px 0 22px;
+}
+
+.chen_ref-footer-cols {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--chen_ref-line);
+}
+
+.chen_ref-footer-col h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.chen_ref-footer-col li {
+    font-size: 13px;
+    color: var(--chen_ref-text-muted);
+    line-height: 2.1;
+}
+
+.chen_ref-footer-col a:hover {
+    color: var(--chen_ref-blue);
+}
+
+.chen_ref-copyright {
+    text-align: center;
+    font-size: 12px;
+    color: var(--chen_ref-text-muted);
+    line-height: 2;
+    padding-top: 12px;
+}
+
+.chen_ref-copyright-note {
+    color: #b8bcc4;
+}
+
+/* ============ 右侧悬浮工具条 ============ */
+.chen_ref-float {
+    position: fixed;
+    right: 6px;
+    top: 55%;
+    transform: translateY(-50%);
+    width: 56px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #eef0f4;
+    border-radius: 8px;
+    z-index: 20;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(30, 50, 80, .08);
+}
+
+.chen_ref-fb {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 58px;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.chen_ref-fb:last-child {
+    border-bottom: 0;
+}
+
+.chen_ref-fb:last-child {
+    border-bottom: 0;
+}
+
+/* ============ 响应式：平板 / 手机 ============ */
+@media (max-width: 1120px) {
+    .chen_ref-container {
+        width: auto;
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .chen_ref-hero-inner {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .chen_ref-companies {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .chen_ref-job-list,
+    .chen_ref-ctas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chen_ref-footer-cols {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chen_ref-nav-list {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 760px) {
+    .chen_ref-header-inner {
+        gap: 12px;
+        height: auto;
+        flex-wrap: wrap;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .chen_ref-city {
+        display: none;
+    }
+
+    .chen_ref-section-head {
+        flex-wrap: wrap;
+    }
+
+    .chen_ref-count strong {
+        vertical-align: -4px;
+    }
+
+    .chen_ref-hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .chen_ref-minis {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chen_ref-companies {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chen_ref-job-list,
+    .chen_ref-ctas {
+        grid-template-columns: 1fr;
+    }
+
+    .chen_ref-footer-cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chen_ref-notice-text {
+        white-space: normal;
+    }
+}
+
+/* 分类头右侧按钮组 */
+.chen_ref-cat-btns {
+    display: flex;
+    gap: 7px;
+}
+

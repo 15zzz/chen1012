@@ -1,0 +1,82 @@
+/*
+姓名：陈卓然 | 学号：24001011012 |
+时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+说明：首页桥接样式——在高保真样式基础上做宽度、头部右侧入口、工具栏按钮与卡片交互的补充。
+*/
+
+.chen_ref-container {
+  max-width: calc(100% - 40px);
+}
+
+.chen_ref-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.chen_ref-header-right .chen_ref-entry-btn {
+  margin-left: 0;
+}
+
+.chen_ref-fb {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #f0f2f6;
+  background: #fff;
+  cursor: pointer;
+}
+
+.chen_ref-fb:last-child {
+  border-bottom: 0;
+}
+
+.chen_ref-job-item {
+  cursor: pointer;
+}
+
+.chen_ref-job-list .chen_ref-job-item {
+  min-height: 196px;
+}
+
+.chen_ref-count strong .chen_ref-digit {
+  display: inline-block;
+  min-width: 14px;
+  text-align: center;
+}
+
+@media (max-width: 1120px) {
+  .chen_ref-container {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+}
+
+.chen_ref-company > a {
+  display: block;
+  height: 100%;
+}
+
+
+@media (max-width: 1100px) {
+  .chen_ref-company {
+    height: 96px;
+  }
+
+  .chen_ref-company-logo-img {
+    max-height: 48px;
+    margin-bottom: 6px;
+  }
+
+  .chen_ref-cat-name {
+    font-size: 13px;
+  }
+
+  .chen_ref-cat-tags {
+    font-size: 12px;
+  }
+}
