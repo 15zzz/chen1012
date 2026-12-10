@@ -389,3 +389,144 @@
   }
 }
 
+
+/* 顶部横幅：直接使用参考截图裁剪图，登录卡覆盖原二维码区域 */
+.chen_ref-tophero {
+  position: relative;
+  line-height: 0;
+  overflow: hidden;
+  background: #eaf4ff;
+  border-bottom: 0;
+}
+
+.chen_ref-tophero-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chen_ref-tophero-login {
+  position: absolute;
+  z-index: 3;
+  right: 14.6%;
+  top: 9%;
+  width: 18.4%;
+  height: 80%;
+  max-width: 280px;
+  max-height: 160px;
+  min-width: 168px;
+  min-height: 96px;
+  padding: 0 10px;
+  gap: 8px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(31, 77, 160, 0.16);
+}
+
+.chen_ref-tophero-login canvas {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+}
+
+.chen_ref-tophero-login-text b {
+  font-size: 13px;
+}
+
+.chen_ref-tophero-login-text em {
+  font-size: 10px;
+}
+
+.chen_ref-banner {
+  aspect-ratio: 1021 / 304;
+}
+
+@media (min-width: 1121px) {
+  .chen_ref-tophero-login canvas {
+    width: 70px;
+    height: 70px;
+    flex-basis: 70px;
+  }
+
+  .chen_ref-tophero-login-text b {
+    font-size: 14px;
+  }
+
+  .chen_ref-tophero-login-text em {
+    font-size: 11px;
+  }
+}
+
+.chen_ref-container {
+  width: min(76vw, 1080px);
+}
+
+.chen_ref-header .chen_ref-container {
+  width: min(84vw, 1080px);
+}
+
+.chen_ref-tophero-login {
+  right: 10%;
+  top: 5%;
+  width: 24%;
+  height: 82%;
+}
+
+.chen_ref-minis .chen_ref-mini {
+  flex: 1 1 0;
+  width: auto;
+}
+
+.chen_ref-mini-img {
+  width: auto;
+  max-width: 100%;
+}
+
+.chen_ref-mini {
+  min-width: 0;
+}
+.chen_ref-mini-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.chen_ref-minis {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+
+.chen_ref-companies-inline {
+  margin-top: 12px;
+}
+
+.chen_ref-mini {
+  gap: 4px;
+  padding: 0 3px;
+}
+
+.chen_ref-mini-img {
+  width: 34px;
+  height: 34px;
+  max-height: 34px;
+  flex: 0 0 34px;
+  object-fit: contain;
+}
+
+.chen_ref-mini-name {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.chen_ref-tophero-login {
+  top: 3%;
+  height: 90%;
+  max-height: 190px;
+}
+
+.chen_ref-tophero-login {
+  width: 26%;
+  max-width: 340px;
+}
