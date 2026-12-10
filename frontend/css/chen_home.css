@@ -98,3 +98,294 @@
   font-weight: 500;
 }
 
+
+/* ===== 比例调整：对齐实习僧首屏截图（2026-12-10） ===== */
+.chen_ref-container {
+  width: min(78vw, 1080px);
+  max-width: none;
+}
+
+.chen_ref-header .chen_ref-container {
+  width: min(79vw, 1080px);
+}
+
+.chen_ref-header-inner {
+  gap: 12px;
+}
+
+.chen_ref-logo-img {
+  height: 38px;
+}
+
+.chen_ref-nav-item {
+  padding: 0 13px;
+  font-size: 15px;
+}
+
+.chen_ref-header-right .chen_ref-entry-btn {
+  font-size: 14px;
+}
+
+/* 顶部活动横幅 */
+.chen_ref-tophero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg, #e9f3ff 0%, #f8fbff 46%, #fff4e8 100%);
+  border-bottom: 1px solid #e6eef9;
+}
+
+.chen_ref-tophero-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 168px;
+}
+
+.chen_ref-tophero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.chen_ref-tophero-year {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #1f5be0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chen_ref-tophero-copy h1 {
+  margin: 8px 0 4px;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #1642b8;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.chen_ref-tophero-copy p {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #ff6b2c;
+  font-weight: 600;
+}
+
+.chen_ref-tophero-login {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 220px;
+  height: 112px;
+  padding: 0 14px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(31, 77, 160, 0.14);
+}
+
+.chen_ref-tophero-login canvas {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+}
+
+.chen_ref-tophero-login-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.chen_ref-tophero-login-text b {
+  font-size: 14px;
+  color: #303133;
+  white-space: nowrap;
+}
+
+.chen_ref-tophero-login-text em {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8a939e;
+}
+
+.chen_ref-tophero-shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.chen_ref-shape-1 {
+  width: 240px;
+  height: 240px;
+  right: 260px;
+  top: -80px;
+  background: radial-gradient(circle at 35% 35%, rgba(93, 154, 255, 0.34), rgba(93, 154, 255, 0));
+}
+
+.chen_ref-shape-2 {
+  width: 180px;
+  height: 180px;
+  right: 150px;
+  bottom: -70px;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 164, 92, 0.32), rgba(255, 164, 92, 0));
+}
+
+.chen_ref-shape-3 {
+  width: 150px;
+  height: 150px;
+  left: 44%;
+  top: -60px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+}
+
+/* 内容区比例 */
+.chen_ref-side {
+  flex: 0 0 26%;
+  max-width: 268px;
+}
+
+.chen_ref-main {
+  min-width: 0;
+}
+
+.chen_ref-count {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.chen_ref-search {
+  height: 40px;
+}
+
+.chen_ref-search-btn {
+  width: 112px;
+}
+
+.chen_ref-hot {
+  margin: 8px 0 10px;
+}
+
+.chen_ref-banner {
+  height: auto;
+  aspect-ratio: 550 / 172;
+  overflow: hidden;
+}
+
+.chen_ref-banner a,
+.chen_ref-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chen_ref-banner img {
+  object-fit: cover;
+}
+
+.chen_ref-minis {
+  height: auto;
+}
+
+.chen_ref-mini {
+  height: 74px;
+  padding: 0 6px;
+}
+
+.chen_ref-mini-img {
+  height: 44px;
+  max-height: 44px;
+}
+
+.chen_ref-mini-name {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.chen_ref-cat-item {
+  height: 36px;
+  padding: 0 10px;
+}
+
+.chen_ref-cat-name {
+  font-size: 14px;
+}
+
+.chen_ref-cat-tags {
+  font-size: 11px;
+}
+
+.chen_ref-cat-all {
+  padding: 0 10px;
+}
+
+@media (max-width: 1120px) {
+  .chen_ref-container,
+  .chen_ref-header .chen_ref-container {
+    width: 78vw;
+    max-width: none;
+    padding: 0;
+  }
+
+  .chen_ref-tophero-inner {
+    height: 148px;
+  }
+
+  .chen_ref-tophero-copy h1 {
+    font-size: 27px;
+    letter-spacing: 1px;
+  }
+
+  .chen_ref-tophero-year {
+    font-size: 12px;
+  }
+
+  .chen_ref-tophero-copy p {
+    font-size: 14px;
+  }
+
+  .chen_ref-tophero-login {
+    width: 192px;
+    height: 98px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .chen_ref-tophero-login canvas {
+    width: 66px;
+    height: 66px;
+    flex-basis: 66px;
+  }
+
+  .chen_ref-tophero-login-text b {
+    font-size: 13px;
+  }
+
+  .chen_ref-tophero-login-text em {
+    font-size: 10px;
+  }
+
+  .chen_ref-shape-1 {
+    right: 220px;
+  }
+}
+
+.chen_ref-cat-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+@media (max-width: 1120px) {
+  .chen_ref-ctas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+

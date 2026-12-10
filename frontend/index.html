@@ -33,18 +33,37 @@
           <li><a class="chen_ref-nav-item" href="jobs.html">实习职位</a></li>
           <li><a class="chen_ref-nav-item" href="companies.html">名企招聘<i class="chen_ref-badge chen_ref-badge-hot">hot</i></a></li>
           <li><a class="chen_ref-nav-item" href="ai-review.html">AI 诊断<i class="chen_ref-badge chen_ref-badge-new">new</i></a></li>
-          <li><a class="chen_ref-nav-item" href="resume.html">我的</a></li>
         </ul>
       </nav>
 
       <div class="chen_ref-header-right">
-        <a class="chen_ref-entry-btn" href="resume.html">
-          <img class="chen_ref-entry-img" src="images/site/tongxue.png" alt="同学">同学
-        </a>
         <a class="chen_ref-entry-btn" href="admin/login.html">企业入口</a>
       </div>
     </div>
   </header>
+
+  <!-- ===== 顶部活动横幅（比例对照实习僧首屏） ===== -->
+  <section class="chen_ref-tophero">
+    <div class="chen_ref-container chen_ref-tophero-inner">
+      <i class="chen_ref-tophero-shape chen_ref-shape-1"></i>
+      <i class="chen_ref-tophero-shape chen_ref-shape-2"></i>
+      <i class="chen_ref-tophero-shape chen_ref-shape-3"></i>
+
+      <div class="chen_ref-tophero-copy">
+        <span class="chen_ref-tophero-year">2026-2027</span>
+        <h1>寒假实习总动员</h1>
+        <p>迎寒而上，心仪 OFFER 提前锁</p>
+      </div>
+
+      <a class="chen_ref-tophero-login" id="chen_ref_login_card" href="login.html">
+        <canvas id="chen_ref_qr" width="88" height="88" aria-label="扫码登录"></canvas>
+        <span class="chen_ref-tophero-login-text">
+          <b>学生账号登录</b>
+          <em>扫码登录 · 账号登录</em>
+        </span>
+      </a>
+    </div>
+  </section>
 
   <!-- ===== 首屏：简历推广卡+分类侧栏 / 搜索+Banner+小卡片 ===== -->
   <section class="chen_ref-hero">
@@ -79,7 +98,7 @@
             </li>
             <li class="chen_ref-cat-item">
               <a class="chen_ref-cat-name" href="jobs.html?category=%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90">人事/行政财务</a>
-              <p class="chen_ref-cat-tags">行政 人力资源</p>
+              <p class="chen_ref-cat-tags">行政 人事</p>
               <i class="chen_ref-cat-go">›</i>
             </li>
             <li class="chen_ref-cat-item">
@@ -401,10 +420,47 @@
 
         const user = window.ChenAuth ? window.ChenAuth.getUser() : null;
         if (user) {
-          const entry = document.querySelector(".chen_ref-entry-btn[href='resume.html']");
-          if (entry) entry.lastChild.textContent = (user.name || "我的");
+          const card = document.getElementById("chen_ref_login_card");
+          card.href = "resume.html";
+          card.querySelector("b").textContent = (user.name || "我的") + "，你好";
+          card.querySelector("em").textContent = "查看简历 · 投递记录";
         }
       }
+
+      // 绘制演示用二维码图案（点击卡片进入登录页）
+      function drawQr() {
+        const canvas = document.getElementById("chen_ref_qr");
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext("2d");
+        const n = 21;
+        const size = canvas.width / n;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        function finder(x, y) {
+          ctx.fillStyle = "#1f2d3d";
+          ctx.fillRect(x * size, y * size, size * 7, size * 7);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect((x + 1) * size, (y + 1) * size, size * 5, size * 5);
+          ctx.fillStyle = "#1f2d3d";
+          ctx.fillRect((x + 2) * size, (y + 2) * size, size * 3, size * 3);
+        }
+
+        ctx.fillStyle = "#1f2d3d";
+        for (let y = 0; y < n; y++) {
+          for (let x = 0; x < n; x++) {
+            const inFinder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+            if (inFinder) continue;
+            if ((x * 3 + y * 5 + x * y) % 7 < 3) {
+              ctx.fillRect(x * size, y * size, size, size);
+            }
+          }
+        }
+        finder(0, 0);
+        finder(14, 0);
+        finder(0, 14);
+      }
+      drawQr();
 
       document.getElementById("chen_ref_top").addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -417,4 +473,5 @@
   </script>
 </body>
 </html>
+
 
