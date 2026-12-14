@@ -9,6 +9,7 @@
 | 项目类别 | 自选 / 模仿（版式与信息架构参考「实习僧」官网） |
 | 适配终端 | 电脑端网页版 |
 | Git 仓库 | https://github.com/15zzz/chen1012 |
+| 在线访问（GitHub Pages） | https://15zzz.github.io/chen1012/ （管理端：https://15zzz.github.io/chen1012/frontend/admin/login.html ） |
 
 ## 项目简介
 
@@ -94,7 +95,7 @@
 ├── database/
 │   └── chen_database.sql      # 数据库导出
 ├── report_assets/             # 报告截图素材
-├── 高级网页设计I 三级项目报告2026-已填写.doc
+├── 高级网页设计I 三级项目报告2026-已填写-最终.doc
 └── frontend/
     ├── index.html / jobs.html / jobs-detail.html
     ├── companies.html / companies-detail.html
@@ -137,7 +138,7 @@ python -m http.server 8000 --directory frontend
 | 源码（不含 node_modules） | `frontend/` 及根目录配置文件 |
 | 提示词记录 | `chenzhuoran_prompt.md` |
 | 数据库导出 | `database/chen_database.sql` |
-| 项目报告 | `高级网页设计I 三级项目报告2026-已填写.doc` |
+| 项目报告 | `高级网页设计I 三级项目报告2026-已填写-最终.doc` |
 | 演示视频 | 按 `视频录制脚本.md` 录制，MP4，1–3 分钟 |
 | 提交压缩包 | `24001011012-陈卓然-三级项目提交.zip` |
 
